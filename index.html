@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<title>116 個申選填模擬</title>
+<meta name="claude:search" content="116 學年度大學個人申請的選填模擬工具。學生選好學測級分，就看到有機會的校系，以及每個系最緊的一關差幾級分，校系依安全到衝刺分組列出，再挑出六個志願，檢查同校限填、面試撞期和後續日期。第一次打開有使用說明，可切換深色或淺色。又稱落點分析、志願選填網頁。米白紙張底、深灰字的簡潔介面。">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap">
+<script>try{const t=localStorage.getItem('apply116theme');if(t==='light'||t==='dark')document.documentElement.dataset.my=t}catch(e){}</script>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f6f4ef,#1e1d1b);--card:light-dark(#fdfcfa,#282724);--ink:light-dark(#33322f,#eeebe4);--soft:light-dark(#66635c,#b2aea4);--line:light-dark(#dcd8cf,#444139);--hi:light-dark(#8c1c2b,#f0a0a8);--safe:light-dark(#0f6e46,#6fd3a0);--mid:light-dark(#7a6200,#ecd25a);--even:light-dark(#bd4400,#ff9a52);--hard:light-dark(#a30f5c,#ff86b5);--rush:light-dark(#5630a8,#b9a0ff);--on:light-dark(#fdfcfa,#1e1d1b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root[data-my=light][data-my]{color-scheme:light}:root[data-my=dark][data-my]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}::selection{background:var(--hi);color:var(--on)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;font-variant-numeric:tabular-nums;overflow-x:clip}
+h1,h2,h3,p,ul,dl,dd{margin:0;padding:0}h1{font-size:22px;font-weight:700;line-height:1.3}h2{font-size:20px;font-weight:700;line-height:1.35;text-wrap:balance}h3{font-size:17px;font-weight:700;line-height:1.4}
+button,select,input{font:inherit;color:inherit}button{cursor:pointer}a{color:inherit;text-underline-offset:3px}
+.in{max-width:1140px;margin:auto;padding-inline:16px}.s{font-size:14px;color:var(--soft)}
+.b{min-height:44px;padding:8px 16px;border:1px solid var(--line);border-radius:4px;background:var(--card);font-weight:500}.b:hover{border-color:var(--ink)}.b.pri{background:var(--ink);border-color:var(--ink);color:var(--on)}.b.has{border-color:var(--ink);font-weight:700}
+:focus-visible{outline:2px solid var(--hi);outline-offset:2px}
+.t-safe{--c:var(--safe)}.t-mid{--c:var(--mid)}.t-even{--c:var(--even)}.t-hard{--c:var(--hard)}.t-rush{--c:var(--rush)}.t-low,.t-only,.t-na,.t-fail{--c:var(--soft)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+header{padding-top:12px}.hd{display:flex;align-items:center;justify-content:space-between;gap:8px}.tl{display:flex;gap:14px;flex:none}.tl button{border:0;background:none;min-height:44px;padding:0;font-size:14px;display:inline-flex;align-items:center;gap:5px;white-space:nowrap}.tl button:hover{text-decoration:underline;text-underline-offset:4px}.tl svg{width:17px}.sc{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;margin-top:12px}
+.sc label{background:var(--card);border:1px solid var(--line);border-radius:4px;padding:6px 10px 4px;position:relative;font-size:14px;color:var(--soft);display:block}.sc label:focus-within{outline:2px solid var(--hi);outline-offset:1px}
+.sc select{appearance:none;display:block;width:100%;border:0;background:none;font-size:26px;font-weight:700;line-height:1.3;padding:0;min-height:38px;color:var(--ink);outline:0;cursor:pointer}.sc select option{font-size:16px;background:var(--card)}
+.sc svg{position:absolute;right:9px;bottom:17px;width:12px;pointer-events:none}.sc select.no{font-size:18px;color:var(--soft)}
+@media(max-width:700px){.sc{grid-template-columns:repeat(3,minmax(0,1fr))}.sc label:last-child{grid-column:1/-1;display:flex;align-items:center;gap:10px;padding-block:3px}.sc label:last-child select{font-size:16px;width:auto;flex:1}.sc label:last-child svg{bottom:19px}}
+</style>
+<header class="in"><div class="hd"><h1>我的學測級分</h1><div class="tl"><button id="how">使用說明</button><button id="thm"></button></div></div><p class="s" id="eg">這是範例，點數字改成你的級分。</p><div class="sc" id="sc"></div></header>
+<style>
+.int{margin-top:26px}.gi{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px;margin-top:12px}
+.c{min-height:44px;padding:6px 13px;border:1px solid var(--line);border-radius:4px;background:var(--card);font-size:15px}.c:hover{border-color:var(--ink)}.c[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--on);font-weight:700}.gi .c{padding-inline:4px}
+.ia{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;margin-top:12px}.ia .pri{min-height:50px;padding-inline:22px}.lk{border:0;background:none;padding:0;min-height:44px;text-decoration:underline;text-underline-offset:4px;font-size:15px}
+.idone{display:flex;gap:14px;align-items:center;justify-content:space-between;background:var(--card);border:1px solid var(--line);border-radius:4px;padding:8px 8px 8px 14px}.idone b{font-weight:700}
+@media(max-width:560px){.ia .pri{width:100%}.oth.oth{font-size:14px;gap:0 9px}.oth.oth button{font-size:14px}}
+#res{scroll-margin-top:12px}
+</style>
+<section class="in int" aria-labelledby="ih"><div id="iopen"><h2 id="ih">有興趣的學群</h2><p class="s">可以選好幾個，還沒決定就直接往下看。</p><div class="gi" id="gi"></div>
+<div class="ia"><button class="b pri" id="igo">看有機會的校系</button><button class="lk" id="imaj" data-open="dg" hidden>再細選學類</button><button class="lk" id="idk" data-open="dg">不知道想讀什麼？</button></div></div>
+<div class="idone" id="idone" hidden><p id="isum"></p><button class="b" id="iedit">修改</button></div></section>
+<style>
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:36px;margin-top:26px;padding-bottom:60px}
+.seg{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));margin-top:12px;border:1px solid var(--line);border-radius:4px;background:var(--card);overflow:hidden}
+.seg button{border:0;background:none;min-height:62px;padding:6px 4px;border-left:1px solid var(--line);font-size:15px;color:var(--c,var(--ink));font-weight:500;line-height:1.35}.seg button:first-child{border:0}.seg b{display:block;font-size:20px}.seg button[aria-pressed=true]{background:var(--c,var(--ink));color:var(--on)}.seg button:focus-visible{outline-offset:-3px}
+.oth{margin-top:8px;font-size:15px;color:var(--soft);display:flex;flex-wrap:wrap;gap:0 12px;align-items:center}.oth button{border:0;background:none;padding:0;min-height:44px;font-size:15px;color:var(--ink);text-decoration:underline;text-underline-offset:4px}.oth b{font-weight:700}
+.find{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.find input{flex:1 1 180px;min-height:46px;border:1px solid var(--line);border-radius:4px;background:var(--card);padding:8px 14px}.find input::placeholder{color:var(--soft);opacity:1}
+.on{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.on button{min-height:36px;border:1px solid var(--ink);border-radius:4px;background:none;padding:3px 10px;font-size:14px;display:inline-flex;gap:6px;align-items:center}.on svg{width:10px}
+#list{list-style:none;margin-top:14px;display:grid;gap:10px}
+.d{background:var(--card);border:1px solid var(--line);border-radius:4px;padding:14px 16px 6px}
+.d .top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px}.d .sch{font-size:15px;color:var(--soft)}
+.gap{text-align:right;color:var(--c);line-height:1.2;white-space:nowrap}.gap b{font-size:24px}.gap span{display:block;width:max-content;margin:0 0 5px auto;font-size:14px;font-weight:700}.gap span,.tag{background:var(--c);color:var(--on);border-radius:3px;padding:3px 8px}
+.gh{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 10px;padding-top:20px}.gh:first-child{padding-top:4px}.gh h3{font-size:20px;color:var(--c)}.gh .s{flex:1}.gm .b{width:100%;color:var(--c);border-color:var(--c)}
+.why{margin-top:8px;font-size:15px}.why+.why{margin-top:0}.tip{margin-top:2px}.why b{font-weight:700}.bad{color:var(--hi);font-weight:500}.lks{display:flex;flex-wrap:wrap;gap:0 16px;font-size:14px}.lks a{min-height:40px;display:inline-flex;align-items:center;color:var(--soft)}.lks a:hover{color:var(--ink)}
+.meta{margin-top:8px}.act{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:6px}.act .b{padding-block:6px;margin-bottom:8px}
+.d details{flex:1}.d summary{min-height:44px;display:flex;align-items:center;gap:6px;cursor:pointer;font-size:15px;list-style:none;width:max-content;max-width:100%}.d summary::-webkit-details-marker{display:none}.d summary svg{width:11px;transition:transform .15s}.d details[open] summary svg{transform:rotate(180deg)}
+.more{border-top:1px solid var(--line);margin-top:2px;padding:12px 0 14px;font-size:15px}.more h4{font-size:15px;margin:14px 0 4px}.more h4:first-child{margin-top:0}
+.more table{border-collapse:collapse;width:100%}.more th{font-weight:400;font-size:14px;color:var(--soft);text-align:right;padding:2px 0}.more td{text-align:right;padding:5px 0;border-top:1px solid var(--line)}.more tr>:first-child{text-align:left}
+.more dl{display:grid;grid-template-columns:5.6em minmax(0,1fr);gap:4px 10px}.more dt{color:var(--soft)}
+.d.op .act{flex-wrap:wrap;justify-content:flex-end}.d.op details{flex-basis:100%;order:2}
+#more{width:100%;margin-top:12px}.empty{background:var(--card);border:1px solid var(--line);border-radius:4px;padding:22px 18px}.empty .b{margin-top:12px}
+</style>
+<main class="in grid"><section id="res" aria-label="找校系">
+<h2 id="head">正在讀取校系資料</h2><p class="s" id="exp" aria-live="polite"></p>
+<div class="seg" id="seg" role="group" aria-label="依機會大小看"></div><p class="oth" id="oth2"></p>
+<div class="find"><input id="q" type="search" placeholder="查學校或系，例如 政大 法律" aria-label="查學校或系"><button class="b" id="bf" data-open="df">篩選</button></div>
+<div class="on" id="on"></div><ul id="list"></ul><button class="b" id="more" hidden>再看 20 個</button></section>
+<style>
+aside{align-self:start;position:sticky;top:14px;background:var(--card);border:1px solid var(--line);border-radius:4px;padding:16px;max-height:calc(100vh - 28px);overflow:auto}
+.pk{list-style:none}.pk li{display:grid;grid-template-columns:minmax(0,1fr) 44px;border-top:1px solid var(--line);padding:9px 0;line-height:1.45;font-size:15px}.pk li b{font-weight:700}.pk .x{border:0;background:none;min-height:44px;display:grid;place-items:center;border-radius:4px}.pk .x svg{width:14px}.pk .tg{color:var(--c);font-weight:700}.pk li.no{color:var(--soft);display:block}
+.is{list-style:none;display:grid;gap:8px;margin:10px 0 12px}.is li{display:grid;grid-template-columns:18px minmax(0,1fr);gap:8px;font-size:15px;line-height:1.5}.is svg{width:18px;margin-top:3px}.is .r{color:var(--hi);font-weight:500}
+.pkb h3{margin:16px 0 6px}.plan{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.plan .c{padding-inline:4px}.qt{margin:8px 0 12px}.qt button{width:100%;min-height:44px;border:0;border-bottom:1px solid var(--line);background:none;display:grid;grid-template-columns:3.6em minmax(0,1fr) auto 4.2em;gap:8px;align-items:center;text-align:left;font-size:15px;padding:0}.qt b{color:var(--c)}.bx{display:flex;gap:4px}.bx i{width:16px;height:16px;border:1.5px solid var(--c);border-radius:3px}.bx i.f{background:var(--c)}.bx i.ov{opacity:.45}.qa{text-align:right;font-size:14px;text-decoration:underline;text-underline-offset:3px}.day{display:grid;grid-template-columns:6.4em minmax(0,1fr);gap:4px 10px;font-size:15px}.day dt{font-weight:700}.pkb .b{width:100%;margin-top:10px}
+#fab{display:none}
+@media(max-width:940px){.grid{grid-template-columns:minmax(0,1fr);padding-bottom:100px}aside{display:none}#fab{display:flex;position:fixed;inset:auto 0 0 0;z-index:3;width:100%;min-height:64px;align-items:center;gap:12px;border:0;border-top:1px solid var(--line);background:var(--ink);color:var(--on);padding:8px 16px;font-weight:700;text-align:left}#fab .sl{display:flex;gap:4px}#fab .sl i{width:14px;height:20px;border:1.5px solid var(--on);border-radius:2px;opacity:.55}#fab .sl i.f{background:var(--on);opacity:1}#fab .go{margin-left:auto;font-weight:500}}
+dialog{border:0;padding:0;background:var(--bg);color:var(--ink);width:min(620px,100%);max-width:100%;max-height:88vh;border-radius:6px;overflow:hidden}dialog[open]{display:flex;flex-direction:column}dialog::backdrop{background:#1d1c1a99}
+@media(max-width:940px){dialog{margin:auto 0 0;width:100%;border-radius:10px 10px 0 0}}
+.dh{display:flex;justify-content:space-between;align-items:center;padding:10px 16px;border-bottom:1px solid var(--line)}.dh .x{border:0;background:none;width:44px;height:44px;display:grid;place-items:center}.dh svg{width:16px}
+.db{padding:16px;overflow:auto;flex:1}.df{padding:10px 16px;border-top:1px solid var(--line);display:flex;gap:8px}.df .pri{flex:1}
+.ch{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 18px}
+.db details summary{min-height:44px;cursor:pointer;font-weight:500;display:flex;align-items:center;text-decoration:underline;text-underline-offset:4px}.fd{display:grid;gap:14px}.fd label{font-size:14px;color:var(--soft)}.fd select{display:block;width:100%;min-height:46px;border:1px solid var(--line);border-radius:4px;background:var(--card);color:var(--ink);padding:8px 10px;margin-top:4px;font-size:16px}
+#dw{width:100%;height:100%;max-height:none;margin:0;border-radius:0}#dw .db{padding:0}.wl{max-width:920px;margin:auto;padding:clamp(24px,6vh,64px) 20px 28px}.wl h2{font-size:clamp(30px,6vw,44px);line-height:1.15}.wl .ld{font-size:18px;margin-top:10px;max-width:30em}
+.wg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 48px;margin-top:32px}.wl h3{font-size:18px;margin-bottom:10px}.wl ol{margin:0;padding-left:1.4em;display:grid;gap:10px}.wl li b{display:block}
+.rg{display:grid;grid-template-columns:4.4em minmax(0,1fr) 6.6em;gap:9px 12px;align-items:center;font-size:15px}.tag{font-size:14px;font-weight:700;text-align:center}.tr{height:10px;border-radius:2px;background:var(--line);position:relative}.tr i{position:absolute;inset-block:0;border-radius:2px;background:var(--c)}.wn{border-top:1px solid var(--line);margin-top:32px;padding-top:20px}.wn ul{padding-left:1.2em;display:grid;gap:6px;max-width:44em}
+#dw .df{justify-content:center}#dw .df .pri{flex:0 1 320px;min-height:50px}@media(max-width:700px){.wg{grid-template-columns:minmax(0,1fr)}}
+#toast{position:fixed;left:50%;bottom:84px;transform:translateX(-50%);z-index:9;background:var(--ink);color:var(--on);border-radius:4px;padding:6px 8px 6px 16px;display:flex;gap:10px;align-items:center;width:max-content;max-width:calc(100vw - 32px)}#toast button{border:0;background:none;color:inherit;font-weight:700;min-height:44px;padding:0 10px;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+footer{border-top:1px solid var(--line);padding-block:20px 100px}footer summary{min-height:44px;cursor:pointer;font-weight:500}footer p{max-width:44em;font-size:15px;margin-bottom:10px}footer h3{font-size:15px;font-weight:600;margin:14px 0 4px}footer .note{color:var(--soft);font-size:14px}footer details+details{margin-top:4px}
+</style>
+<aside aria-label="我的六個志願"><div class="pkb"></div></aside></main>
+<footer class="in">
+<p class="note">結果僅供參考，不代表一定會過或會錄取。報名前請以<a href="https://www.cac.edu.tw/apply116/query.php">甄選委員會校系分則</a>為準。</p>
+<details><summary>這個落點分析怎麼算的？</summary>
+<h3>1. 把往年的門檻換成今年的級分</h3>
+<p>每個系每年大約讓「名額 × 倍率」那麼多人進第二階段，所以門檻其實就是「第幾名考生的分數」。我們看往年門檻上大約有多少人，再找今年同樣多人的位置在幾級分。這樣即使某一科今年特別難或特別簡單，也能對得上。</p>
+<h3>2. 依今年的變化調整</h3>
+<p>用 114、115 兩年換算後取平均。今年倍率變小或名額變少，門檻會往上調；同一個學群去年整體變熱門（門檻上漲），今年也會再往上調一些。</p>
+<h3>3. 看你離門檻多遠</h3>
+<p>每一關比較你的級分和預估門檻，科目越多，允許的誤差越大。一個系要過好幾關，所以看最弱的那一關。</p>
+<h3>4. 換成「約幾成會過」</h3>
+<p>我們用 111–115 年的資料，模擬幾萬名考生，檢驗 113、114、115 三年：同樣離門檻這麼遠的人，實際有幾成過了第一階段。卡片上的「約幾成」和分級就是這樣來的：安全 9 成以上、穩妥 7～9 成、標準 4～7 成、挑戰 2.5～4 成、衝刺 1～2.5 成、機會低不到 1 成。</p>
+<h3>規則改了或改名的系</h3>
+<p>今年改名的系，用校系代碼找出舊系名，接上往年資料。今年篩選科目改了、往年門檻對不上的關卡，改用「維持難度」推估：往年全國大約有百分之幾的人能過這個系，今年就設在讓差不多比例的人通過的位置，再依名額和倍率調整。這類系回測的準確度比一般校系差，卡片上會特別標示。今年新設、完全沒有往年資料的系，還是無法預估。</p>
+<h3>準到什麼程度</h3>
+<p>預估門檻和實際門檻平均差約 1 級分，約 7 成的關卡差 1 級分以內。標「安全」的，三年回測都有 95% 以上真的過了。每一個調整都先用過去三年回測，三年都更準才採用。</p>
+<h3>六個怎麼配</h3>
+<p>依建議配法，並且除了安全以外每一級都從清單最上面挑，三年中最差的一年，六個全沒過的比例約 1% 以下，而且約 7 成的人，過了的最好那一個，是他在該學群能過的前 3 難的校系。</p>
+</details>
+<details><summary>使用前請注意</summary>
+<p>這是學校老師為了協助同學選填而做的參考工具，不是甄選委員會或大學的官方結果。</p>
+<p>預估是依過去的資料推算，每年報名的人不同，實際門檻可能差 1 到 2 級分，多科加總會差更多。「約幾成」是過去同樣情況的平均，不是保證。</p>
+<p>這裡只估第一階段篩選，不含第二階段的審查、面試和筆試，過了第一階段不代表會錄取。</p>
+<p>目前的檢定標準和級分分布以 115 年為準，116 年學測成績 2 月 25 日公布後才會更新。報名前請一定要以甄選委員會公告的校系分則和簡章為準，並和導師、輔導老師討論。</p>
+<p>你填的級分只存在這台裝置，不會上傳。</p>
+</details>
+<details><summary>資料來源</summary>
+<p>大學甄選入學委員會：116 校系分則、限擇一組一覽表、111–115 年篩選標準與分發標準。歷年篩選標準是圖片，經文字辨識後逐格校正；113–115 年並與 GitHub 公開專案 dfleoyang-HLHS/116UAC 的辨識結果交叉核對。</p>
+<p>大考中心：111–115 年各科與科目組合的級分累計人數、五標。</p>
+<p>科系介紹：ColleGo!（學群學類）、104 升學就業地圖（出路）、IOH 開放個人經驗平台（學長姐心得）。</p>
+</details></footer>
+<button id="fab" data-open="dp"></button>
+<dialog id="dg" aria-labelledby="dgh"><div class="dh"><h2 id="dgh">想讀哪個方向？</h2><button class="x" data-close aria-label="關閉"></button></div><div class="db"><p class="s">可以選好幾個，分類依照 <a href="https://collego.edu.tw/Highschool/MajorList">ColleGo!</a></p><div class="ch" id="gs"></div><div id="ms"></div><details id="like"><summary>還不知道？從喜歡做的事開始選</summary><div class="ch" id="acts"></div></details></div><div class="df"><button class="b" id="gclr">清除</button><button class="b pri" data-close id="gok"></button></div></dialog>
+<dialog id="df" aria-labelledby="dfh"><div class="dh"><h2 id="dfh">篩選和排序</h2><button class="x" data-close aria-label="關閉"></button></div><div class="db fd">
+<label>地區<select id="reg"></select></label><label>公立或私立<select id="pub"><option value="">都可以</option><option value="1">只看公立</option><option value="0">只看私立</option></select></label>
+<label>二階時學測占多少<select id="pct"><option value="">都可以</option><option value="hi">學測占 40% 以上（學測考得好）</option><option value="lo">學測占 20% 以下（靠審查和面試）</option></select></label>
+<label>排序<select id="sort"><option value="diff">難的在前（建議）</option><option value="safe">機會大的在前</option><option value="quota">名額多的在前</option></select></label>
+<label>其他校系<select id="oth"><option value="">不顯示</option><option value="low">機會低</option><option value="fail">檢定沒過</option><option value="na">無法預估（術科、新設系等）</option><option value="only">只看檢定，沒有倍率篩選</option></select></label>
+<label>限特殊身分的組<select id="lim"><option value="">不顯示</option><option value="all">一起顯示</option></select></label></div><div class="df"><button class="b" id="fclr">清除</button><button class="b pri" data-close id="fok"></button></div></dialog>
+<dialog id="dp" aria-labelledby="dph"><div class="dh"><h2 id="dph">我的志願</h2><button class="x" data-close aria-label="關閉"></button></div><div class="db pkb"></div></dialog>
+<dialog id="dw" aria-labelledby="dwh"><div class="db"><div class="wl"><h2 id="dwh" tabindex="-1" style="outline:0">116 個申選填模擬</h2><p class="ld">輸入學測級分，看個人申請第一階段哪些校系有機會過。</p>
+<div class="wg"><section><h3>怎麼用</h3><ol><li><b>輸入級分</b>點數字改成你的學測級分，沒考的科目選「沒考」。</li><li><b>選有興趣的學群</b>可以選好幾個，還沒決定就先看全部。</li><li><b>挑六個志願</b>按「加入志願」，會幫你檢查同校限填和面試撞期。</li></ol></section>
+<section><h3>分級怎麼看</h3><div class="rg" id="rg"></div><p class="s" style="margin-top:10px">「幾成」是過去同樣情況的人，通過第一階段的比例。</p></section></div>
+<section class="wn"><h3>開始前請先知道</h3><ul><li>只估第一階段，過了第一階段不代表會錄取。</li><li>結果僅供參考，報名以甄選委員會的簡章和校系分則為準。</li><li>目前用 115 年的成績分布估算，2 月 25 日 116 年成績公布後才會更新。</li><li>你填的級分只存在這台裝置，不會上傳。</li></ul></section></div></div><div class="df"><button class="b pri" data-close id="wgo">開始使用</button></div></dialog>
+<div id="toast" role="status" hidden></div>
+<script>
+{
+const $=i=>document.getElementById(i),A=s=>[...document.querySelectorAll(s)],SUB=['國文','英文','數A','數B','社會','自然'],SH=['國','英','數A','數B','社','自'];
+// 115 學年度五標（底、後、均、前、頂），116 成績公布後改這裡
+const STD=[[7,9,10,12,13],[3,5,8,11,13],[4,5,8,10,12],[2,3,5,9,11],[7,8,10,12,13],[5,7,9,12,13]],LV=['','底標','後標','均標','前標','頂標'];
+const TN={safe:'安全',mid:'穩妥',even:'標準',hard:'挑戰',rush:'衝刺',low:'機會低',only:'只看檢定',na:'無法預估',fail:'檢定沒過'};
+const EXP={rec:'先列最有把握的，再往下列到要拚的。除了安全，每一級建議從最難的挑。',safe:'過去三年同樣的情況，95% 以上都會過。',mid:'過去三年同樣的情況，大約 8～9 成會過。',even:'過去三年同樣的情況，大約 5～6 成會過。',hard:'過去三年同樣的情況，大約 2～3 成會過。',rush:'過去三年同樣的情況，大約 1～2 成會過，拚拚看。',low:'過去三年同樣的情況，不到 1 成會過。',fail:'有科目沒到最低標準，報了也過不了第一階段。',na:'沒有足夠的往年資料，請直接看簡章。',only:'過檢定就能進第二階段。'};
+const GN=5,RG={safe:['9 成以上',9,10],mid:['約 7～9 成',7,9],even:['約 4～7 成',4,7],hard:['約 2.5～4 成',2.5,4],rush:['約 1～2.5 成',1,2.5],low:['不到 1 成',0,1]}; // 每組先列幾個；分級的機率範圍
+const ACT=[['把小程式寫到能跑','資訊'],['拆開機器，弄懂它怎麼動','工程'],['為一題數學或一個現象想很久','數理化'],['照顧生病或受傷的人','醫藥衛生'],['在實驗室看顯微鏡、養細胞','生命科學'],['種東西、照顧動物','生物資源'],['研究颱風、地震或海洋','地球環境'],['設計一個空間或一件產品','建築設計'],['畫畫、演奏、表演','藝術'],['聽人說心事，想懂他為什麼這樣想','社會心理'],['採訪、拍片或經營社群','大眾傳播'],['學一種新語言','外語'],['讀小說、歷史或哲學','文史哲'],['把難的東西教到別人懂','教育'],['為公共議題和人辯論','法政'],['帶團隊把一件事辦起來','管理'],['看懂財報、研究投資','財經'],['運動或規劃旅行','遊憩運動']];
+const GR=[...ACT.map(a=>a[1]),'不分系'],GI=g=>(GR.indexOf(g)+1)%19; // 同 ColleGo!：1 資訊 … 18 遊憩運動，0 不分系
+const I={x:'<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13"/></svg>',dn:'<svg viewBox="0 0 12 8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.5 1.5L6 6l4.5-4.5"/></svg>',ng:'<svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="9" r="7.5"/><path d="M9 5v5M9 12.8v.1"/></svg>',ok:'<svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9.5l4 4 8-9"/></svg>'};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+// 配法由 113–115 年回測選出（bt_six.py）：除了安全，每級從最難的挑
+const PL={sure:['穩一點',{safe:3,mid:1,even:2}],bal:['平衡',{safe:2,mid:2,even:2}],go:['想拚一個',{safe:2,mid:2,even:1,hard:1}]};
+const have=t=>st.p.filter(i=>by[i]&&by[i].j.t===t).length;
+const DEF={plan:'bal',g:[11,9,8,7,11,9],no:[0,0,0,0,0,0],l:'',v:'rec',gd:0,a:[],m:[],p:[],mine:0,f:{}};
+let st=structuredClone(DEF),D=[],S={},M={},N=20,by={},undo=null,tm,tt;
+const norm=h=>{st={...structuredClone(DEF),...h};if(!['rec','safe','mid','even','hard','rush'].includes(st.v))st.v='rec';if(!PL[st.plan])st.plan='bal';if(st.f.sort==='near')st.f.sort='';delete st.x};
+try{norm(JSON.parse(localStorage.getItem('apply116v1')||'{}'))}catch(e){}
+const keep=()=>{try{localStorage.setItem('apply116v1',JSON.stringify(st))}catch(e){}};
+const sc=i=>st.no[i]?null:st.g[i],SC=e=>S[e.i.slice(0,3)],sum=k=>k.reduce((a,x)=>a+(sc(x)??0),0),nm=k=>k.length===1?SUB[k[0]]:k.map(x=>SH[x]).join('');
+
+function judge(e){const c=e.c,why=[],pass=i=>sc(i)!=null&&sc(i)>=STD[i][c[i]-1],say=i=>sc(i)==null?`${SUB[i]}沒考`:`${SUB[i]}要${LV[c[i]]}（${STD[i][c[i]-1]} 級分），你 ${sc(i)}`;
+  for(const i of[0,1,4,5])if(c[i]&&!pass(i))why.push(say(i));
+  if(c[2]&&c[3]){if(!pass(2)&&!pass(3))why.push('數A、數B要有一科過檢定')}else for(const i of[2,3])if(c[i]&&!pass(i))why.push(say(i));
+  for(const i of new Set(e.s.flatMap(s=>s[0])))if(sc(i)==null&&!c[i])why.push(`會看${SUB[i]}，你沒考`);
+  if(e.l&&st.l&&(st.l==='F'||st.l>e.l))why.push(`英聽要 ${e.l} 級`);
+  if(why.length)return{t:'fail',z:-99,why};
+  if(e.x)return{t:'na',z:-50,why:[`要看${e.x}成績，這裡無法預估`]};
+  if(!e.s.length)return{t:'only',z:9,why:['沒有倍率篩選，過檢定就能進第二階段']};
+  if(!e.k)return{t:'na',z:-50,why:[e.y?'往年資料不足以預估今年的門檻，請看往年級分自行判斷':'新設或改名，沒有往年資料可比']};
+  let z=99,w=null;for(const[k,,p]of e.s){const q=(sum(k)-p)/Math.sqrt(k.length);if(q<z){z=q;w={k,need:Math.ceil(p-1e-9),me:sum(k)}}}
+  const [ca,cb]=CV(e),p=1/(1+Math.exp(-(ca+cb*z))); // 機率由 113–115 年回測配出：一般 bt_trend4.py；篩選科目改了的系 rulechg.py
+  return{t:p>=.9?'safe':p>=.7?'mid':p>=.4?'even':p>=.25?'hard':p>=.1?'rush':'low',z,p,w,why}} // 切點＝機率 9/7/4/2.5/1 成，改動前先重跑回測
+const days=e=>!e.d.length?'沒有列面試日':'5/'+(e.d.length>1&&e.d.at(-1)-e.d[0]===e.d.length-1?e.d[0]+'–'+e.d.at(-1):e.d.join('、'))+' 面試';
+const CV=e=>e.rc?[1.359,0.939]:[0.065,1.407]; // 機率曲線：篩選科目改了、用維持難度法補的系另用一條
+const ZS=e=>{const[a,b]=CV(e);return(Math.log(9)-a)/b}; // 「安全」= 機率 9 成的距離
+const ch=p=>p>=.95?'9 成以上':p<.05?'不到 1 成':`約 ${Math.round(p*10)} 成`;
+const diff=w=>{const x=w.me-w.need;return x>0?`多 <b>${x}</b> 級分`:x<0?`差 <b>${-x}</b> 級分`:'<b>剛好</b>到門檻'};
+const full=k=>k.map(x=>SUB[x]).join('＋')+(k.length>1?' 合計':'');
+// 用完整句子說明最緊的一關，以及門檻變動多少會有影響
+function tell(e){const w=e.j.w,x=w.me-w.need,n=e.s.length,o=e.s.filter(([k,,p])=>k!==w.k&&sum(k)<Math.ceil(p-1e-9)).length;
+  return`<p class="why">${n>1?`要過 ${n} 關，最緊的是 `:'只看 '}<b>${full(w.k)}</b>。</p><p class="why">預估門檻約 <b>${w.need}</b> 級分，你有 <b>${w.me}</b> 級分。</p><p class="s tip">${x<0?`今年這一關的門檻要比預估低 ${-x} 級分以上，才會過${o?`；另外還有 ${o} 關也沒到門檻`:''}。`:x===0?'今年這一關的門檻只要高 1 級分，就過不了。':`今年這一關的門檻如果比預估高 ${x+1} 級分以上，就過不了。`}</p>`}
+function card(e){const j=e.j,s=SC(e),on=st.p.includes(e.i),w=j.w,miss=e.w.map((x,i)=>x&&sc(i)==null?SUB[i]:0).filter(Boolean);
+  return`<li class="d t-${j.t}" data-i="${e.i}"><div class="top"><div><p class="sch">${esc(s.f)}・${s.c}</p><h3>${esc(e.n)}</h3></div><div class="gap"><span>${TN[j.t]}${j.p!=null?`・${ch(j.p)}`:''}</span>${w?diff(w):''}</div></div>
+<p class="why">${w?`${w.k.map(x=>SUB[x]).join('＋')}　門檻約 <b>${w.need}</b>，你 <b>${w.me}</b>`:esc(j.why.join('；'))}</p>${e.a?`<p class="why bad">${esc(e.a)}</p>`:''}${miss.length&&j.t!=='fail'?`<p class="why bad">第二階段會看${miss.join('、')}，你沒考</p>`:''}${e.l&&!st.l?`<p class="why bad">需要英聽 ${e.l} 級</p>`:''}
+${j.t==='fail'||j.t==='na'?'':e.rc?'<p class="s">今年篩選科目改了，用往年難度推估，較不準</p>':e.rn?`<p class="s">校系改名，用舊名「${esc(e.rn)}」的資料預估</p>`:e.n1?'<p class="s">往年資料只有 1 年，分級可能偏樂觀</p>':''}${links(e)}<div class="act"><details><summary>詳細資料 ${I.dn}</summary></details><button class="b${on?' pri':''}" data-p="${e.i}" aria-pressed="${on}">${on?'已加入':'加入志願'}</button></div></li>`}
+function detail(e){const r=(a,b)=>`<dt>${a}</dt><dd>${esc(b)}</dd>`,G=e.s.filter(x=>x[2]!=null);
+  return`<div class="more">${e.j.w?`<h4>離門檻多遠</h4>${tell(e)}`:''}${e.n1?'<p class="s">只有 1 年往年資料可比。回測中這類校系的分級偏樂觀，例如「穩妥」實際約 7 成會過。</p>':''}${G.length?`<h4>第一階段每一關</h4><table><tr><th>看哪幾科</th><th>你</th><th>門檻約</th><th>差距</th><th>安全要</th></tr>${e.s.map(([k,,p])=>{const f=p==null?0:Math.ceil(p+ZS(e)*Math.sqrt(k.length)-1e-9);return`<tr><td>${nm(k)}</td><td>${sum(k)}</td><td>${p==null?'無資料':Math.ceil(p-1e-9)}</td><td>${p==null?'':(x=>x>0?'多 '+x:x<0?'差 '+-x:'剛好')(sum(k)-Math.ceil(p-1e-9))}</td><td>${p==null?'':f>15*k.length?'無':f}</td></tr>`}).join('')}</table><p class="s" style="margin-top:6px">單位是級分。「安全要」是達到安全的級分，「無」表示滿級分也不到。</p>`:''}
+<h4>最低標準和篩選</h4><dl>${r('檢定',e.c.map((c,i)=>c?SUB[i]+LV[c]:0).filter(Boolean).join('、')+(e.c[2]&&e.c[3]?'（數A、數B過一科就好）':'')+(e.l?`、英聽 ${e.l} 級`:'')||'沒有')}${r('倍率',e.s.map(([k,m])=>nm(k)+' '+m+' 倍').join('、')||'沒有')}${r('名額',`招 ${e.q} 人，約 ${e.v} 人進第二階段`)}${e.r?r('分組','同系的其他組只能擇一組報名'):''}${r('今年變動',e.z?'115 年沒有同名校系':e.h||'和去年相同')}</dl>
+<h4>過了之後</h4><dl>${r('第二階段',[e.p?`學測 ${e.p}%`:'',...e.t.map(t=>t[1]?`${t[0]} ${t[1]}%`:t[0])].filter(Boolean).join('、'))}${r('交資料','5/'+e.u+' 前')}${r('面試',e.d.length?days(e).replace(' 面試',''):'沒有列日期')}${r('二階甄試費',e.f?e.f.toLocaleString()+' 元':'免費')}</dl>
+${e.y?`<h4>往年最低級分</h4><dl>${e.y.map(y=>r(y[0]+' 年',y[1]+(y[2]?`（一般生${y[2].startsWith('備')?'備取到第 '+y[2].slice(1)+' 名':y[2]==='正取'?'只到正取':'沒有人分發'}）`:''))).join('')}</dl>`:''}
+</div>`}
+const site=(h,e)=>'https://www.google.com/search?q='+encodeURIComponent(`site:${h} ${SC(e).f} ${e.n.replace(/[(（].*$/,'')}`);
+const links=e=>`<p class="lks">${e.o?`<a href="https://collego.edu.tw/Highschool/MajorIntro?current_major_id=${e.o}&collegeFrom=${e.g[0]}" target="_blank" rel="noopener">學什麼 ColleGo!</a>`:''}<a href="${e.b4?`https://guide.104.com.tw/career/schoolMajor/${e.b4[0]}/${e.b4[1]}/`:site('guide.104.com.tw/career',e)}" target="_blank" rel="noopener">出路 104</a>${e.ih?`<a href="https://ioh.tw/schools/${encodeURIComponent(e.ih[0])}/departments/${encodeURIComponent(e.ih[1])}" target="_blank" rel="noopener">學長姐心得 IOH</a>`:e.ig?`<a href="https://ioh.tw/departments/${encodeURIComponent(e.ig)}" target="_blank" rel="noopener">他校同系心得 IOH</a>`:`<a href="${site('ioh.tw',e)}" target="_blank" rel="noopener">學長姐心得 IOH</a>`}</p>`;
+const words=()=>(st.f.q||'').trim().toLowerCase().replace(/台/g,'臺').split(/\s+/).filter(Boolean);
+const pool=()=>{const f=st.f,q=words();return D.filter(e=>{const s=SC(e);return(f.lim==='all'||!e.a)&&(q.length||(!st.a.length||st.a.some(a=>{const g=GI(a);if(!e.g.includes(g))return false;const k=st.m.filter(m=>M[m][1].includes(g));return!k.length||k.includes(e.o)})))&&(!f.reg||s.r===f.reg)&&(!f.pub||(/^(國立|臺北市立)/.test(s.f)?'1':'0')===f.pub)&&(!f.pct||(f.pct==='hi'?e.p>=40:e.p<=20))&&q.every(w=>(s.f+s.n+e.n).toLowerCase().replace(/台/g,'臺').includes(w))})};
+function list(){const P=pool(),n={},R=['safe','mid','even','hard','rush'],q=words().length,oth=st.f.oth;P.forEach(e=>n[e.j.t]=(n[e.j.t]||0)+1);const rec=R.reduce((a,t)=>a+(n[t]||0),0);
+  // 查系名時不分級，全部列出，讓學生直接看到想念的系
+  const all=q,L=P.filter(e=>all||(oth?e.j.t===oth:st.v==='rec'?R.includes(e.j.t):e.j.t===st.v)),k={diff:e=>e.df??9,safe:e=>-e.j.z,quota:e=>-e.q}[st.f.sort||'diff'];const lt=e=>['fail','na'].includes(e.j.t)?2:e.j.t==='low'?1:0;L.sort((a,b)=>lt(a)-lt(b)||k(a)-k(b)||(a.i<b.i?-1:1)); // 搜尋時先列過得了的
+  $('head').textContent=all?`找到 ${L.length} 個校系`:oth?`${TN[oth]}的有 ${L.length} 個校系`:`${st.a.length?'有興趣的學群裡，':''}有機會的校系有 ${rec.toLocaleString()} 個`;
+  $('exp').textContent=all?'查詢時不分學群和機會大小，全部列出。':EXP[oth||st.v];
+  $('seg').hidden=!!(all||oth);const OT=[['low','機會低'],['fail','檢定沒過'],['na','無法預估'],['only','只看檢定']].filter(([t])=>n[t]);$('oth2').hidden=!!(all||oth)||!OT.length;$('oth2').innerHTML='<span>另外</span>'+OT.map(([t,l])=>`<button data-oth="${t}">${l} <b>${n[t]}</b></button>`).join('');$('seg').innerHTML=[['rec','全部',rec],...R.map(t=>[t,TN[t],n[t]||0])].map(([t,a,c])=>`<button class="t-${t}" data-v="${t}" aria-pressed="${st.v===t}"><b>${c.toLocaleString()}</b>${a}</button>`).join('');
+  // 「全部」依分級分組，從安全列到衝刺，每組先列幾個
+  const grp=!all&&!oth&&st.v==='rec';$('list').innerHTML=(grp?R.map(t=>{const G=L.filter(e=>e.j.t===t);return G.length?`<li class="gh t-${t}"><h3>${TN[t]}</h3><span class="s">${RG[t][0]}會過，共 ${G.length} 個</span></li>${G.slice(0,GN).map(card).join('')}${G.length>GN?`<li class="gm t-${t}"><button class="b" data-all="${t}">看全部 ${G.length} 個${TN[t]}的校系</button></li>`:''}`:''}):L.slice(0,N).map(card)).join('')||`<li class="empty"><b>這裡沒有校系</b><p class="s">${all?'換個關鍵字，或清除其他條件再找。':'多選幾個學群，或看看其他機會等級。'}</p>${chips().length||st.a.length?'<button class="b" data-clear>清除所有條件</button>':''}</li>`;$('more').hidden=grp||L.length<=N;
+  $('on').innerHTML=chips().map(([l,x])=>`<button data-off="${x}" aria-label="取消${l}">${l}${I.x}</button>`).join('');
+  $('igo').textContent=`看 ${rec.toLocaleString()} 個有機會的校系`;$('imaj').hidden=!st.a.length;$('idk').hidden=!!st.a.length;$('iopen').hidden=!!st.gd;$('idone').hidden=!st.gd;
+  $('isum').innerHTML='<span class="s">有興趣的學群</span><br><b>'+(st.a.map(a=>{const m=st.m.filter(m=>M[m][1].includes(GI(a)));return a+(m.length?`（${m.map(x=>M[x][0]).join('、')}）`:'')}).join('、')||'還沒決定，先看全部')+'</b>';
+  const fc=['reg','pub','pct','oth','lim'].filter(x=>st.f[x]).length;$('bf').textContent=fc?`篩選 ${fc}`:'篩選';$('bf').classList.toggle('has',!!fc);
+  $('gok').textContent=$('fok').textContent=`看 ${L.length.toLocaleString()} 個校系`}
+const chips=()=>[...['reg','pub','pct','oth','lim'].filter(x=>st.f[x]).map(x=>[$(x).selectedOptions[0].text.replace(/（.*/,''),'f:'+x])];
+// 每個系排一天面試：排不開時，回傳擠在一起的系和日子
+function squeeze(Q){const at={};let seen;const go=e=>e.d.some(d=>{if(seen.has(d))return false;seen.add(d);if(!at[d]||go(at[d])){at[d]=e;return true}return false});
+  for(const e of Q){seen=new Set;if(!go(e))return{d:[...seen].sort((a,b)=>a-b),e:[...[...seen].map(d=>at[d]),e]}}return null}
+function picks(){const P=st.p.map(i=>by[i]).filter(Boolean),bad=[],ok=[],g={},n=e=>SC(e).n+e.n;P.forEach(e=>(g[e.i.slice(0,3)]??=[]).push(e));
+  for(const k in g)if(g[k].length>S[k].k)bad.push(`${S[k].n}最多只能填 ${S[k].k} 個系，你填了 ${g[k].length} 個。超過的話，這間學校全部作廢。`);
+  const fm={};P.forEach(e=>e.r&&(fm[e.r]??=[]).push(e));for(const k in fm)if(fm[k].length>1)bad.push(`${fm[k].map(n).join('、')}是同一系的不同組，只能擇一組報名。`);
+  const Q=P.filter(e=>e.d.length),clash=squeeze(Q);if(clash)bad.push(`${clash.e.map(n).join('、')}的面試都擠在 5/${clash.d.join('、')}，最多大約只能去 ${clash.d.length} 個。`);
+  const c=t=>P.filter(e=>e.j.t===t).length,fl=c('fail');if(fl)bad.push(`有 ${fl} 個檢定沒過，報了也過不了第一階段。`);
+  if(P.length>=5&&!(c('safe')+c('only')))bad.push('還沒有「安全」的校系，建議至少放一個。');if(P.length&&!bad.length)ok.push(Q.length>1?'限填和分組都沒問題，面試日期也排得開。':'目前沒有要注意的地方。');
+  const ds=[...new Set(P.flatMap(e=>e.d))].sort((a,b)=>a-b),fee=P.reduce((a,e)=>a+e.f,0),h=`<h2 class="pt">我的志願 ${P.length}／6</h2>${bad.length||ok.length?`<ul class="is">${bad.map(x=>`<li class="r">${I.ng}<span>${esc(x)}</span></li>`).join('')}${ok.map(x=>`<li>${I.ok}<span>${x}</span></li>`).join('')}</ul>`:'<p class="s" style="margin:4px 0 10px">看到喜歡的系就按「加入志願」，這裡會幫你檢查限填和面試撞期。</p>'}
+<h3>六個怎麼配</h3><div class="plan" role="group" aria-label="配法">${Object.entries(PL).map(([k,[n]])=>`<button class="c" data-plan="${k}" aria-pressed="${st.plan===k}">${n}</button>`).join('')}</div>
+<div class="qt">${['rush','hard','even','mid','safe'].filter(t=>PL[st.plan][1][t]||have(t)).map(t=>{const q=PL[st.plan][1][t]||0,v=have(t);return`<button class="t-${t}" data-go="${t}"><b>${TN[t]}</b><span class="bx" aria-hidden="true">${Array.from({length:Math.max(q,v)},(_,i)=>`<i class="${i<v?'f':''}${i>=q?' ov':''}"></i>`).join('')}</span><span class="qn">${v}／${q}</span><span class="qa">${v<q?'去挑':v>q?`多 ${v-q} 個`:'選好了'}</span></button>`}).join('')}</div>
+<p class="s" style="margin-bottom:10px">除了安全，每一級從清單最上面挑（同一級裡最難的），分數比較不會浪費。</p>
+<ul class="pk">${[...P].sort((a,b)=>a.j.z-b.j.z).map(e=>`<li class="t-${e.j.t}"><div><span class="s">${esc(SC(e).f)}</span><br><b>${esc(e.n)}</b><br><span class="tg">${TN[e.j.t]}</span>${e.j.w?`<span class="s">　${diff(e.j.w).replace(/<\/?b>/g,'')}</span>`:''}</div><button class="x" data-p="${e.i}" aria-label="移除${esc(e.n)}">${I.x}</button></li>`).join('')}${P.length<6?`<li class="no">還可以選 ${6-P.length} 個</li>`:''}</ul>
+${P.length?`<h3>接下來的日子</h3><dl class="day"><dt>3/23–24</dt><dd>報名，填這六個</dd><dt>3/30</dt><dd>第一階段放榜</dd><dt>5/${Math.min(...P.map(e=>e.u))}</dt><dd>最早一份審查資料截止</dd>${ds.length?`<dt>5/${ds.length>1?ds[0]+'–'+ds.at(-1):ds[0]}</dt><dd>面試期間</dd>`:''}</dl><p class="s" style="margin-top:8px">六個都參加第二階段，甄試費共約 ${fee.toLocaleString()} 元（不含第一階段報名費）。</p><button class="b pri" data-copy>複製清單給老師或家人</button><button class="b" data-empty>清空志願</button>`:''}`.replace('六個都參加',P.length<6?'這些都參加':'六個都參加');
+  A('.pkb').forEach(x=>x.innerHTML=h);const t=document.querySelector('#dp .pt');if(t)t.remove();$('dph').textContent=`我的志願 ${P.length}／6`;
+  $('fab').innerHTML=`<span class="sl" aria-hidden="true">${Array.from({length:6},(_,i)=>`<i class="${i<P.length?'f':''}"></i>`).join('')}</span><span>志願 ${P.length}／6${bad.length?`，${bad.length} 件要注意`:''}</span><span class="go">查看</span>`}
+function run(){D.forEach(e=>e.j=judge(e));list();picks();keep()}
+function sheet(){$('eg').hidden=!!st.mine;$('sc').innerHTML=SUB.map((s,i)=>`<label>${s}<select id="g${i}" class="${st.no[i]?'no':''}">${Array.from({length:16},(_,x)=>`<option value="${15-x}">${15-x}</option>`).join('')}<option value="n">沒考</option></select>${I.dn}</label>`).join('')+`<label>英聽<select id="eng"><option value="">未填</option><option>A</option><option>B</option><option>C</option><option value="F">F</option></select>${I.dn}</label>`;SUB.forEach((_,i)=>$('g'+i).value=st.no[i]?'n':st.g[i]);$('eng').value=st.l}
+function groups(){$('gi').innerHTML=$('gs').innerHTML=GR.map(g=>`<button class="c" data-g="${g}" aria-pressed="${st.a.includes(g)}">${g}</button>`).join('');$('acts').innerHTML=ACT.map(([a,g])=>`<button class="c" data-g="${g}" aria-pressed="${st.a.includes(g)}">${a}</button>`).join('');majors()}
+function majors(){st.m=st.m.filter(m=>M[m]&&M[m][1].some(g=>st.a.some(a=>GI(a)===g)));$('ms').innerHTML=st.a.map(a=>{const L=Object.keys(M).filter(m=>M[m][1].includes(GI(a)));return L.length?`<h3>${a}裡特別想看</h3><div class="ch">${L.map(m=>`<button class="c" data-m="${m}" aria-pressed="${st.m.includes(+m)}">${M[m][0]}</button>`).join('')}</div>`:''}).join('')}
+const FS=['q','reg','pub','pct','sort','lim','oth'],fill=()=>FS.forEach(i=>$(i).value=st.f[i]||$(i).options?.[0].value||'');
+const again=()=>{N=20;list();keep()};
+function toast(t,label,fn){clearTimeout(tt);undo=fn;const T=$('toast');(document.querySelector('dialog[open]')||document.body).append(T);T.innerHTML=`<span>${esc(t)}</span>${label?`<button data-undo>${label}</button>`:''}`;T.hidden=false;tt=setTimeout(()=>T.hidden=true,6000)}
+const mark=()=>A('#list [data-p]').forEach(b=>{const on=st.p.includes(b.dataset.p);b.classList.toggle('pri',on);b.textContent=on?'已加入':'加入志願';b.setAttribute('aria-pressed',on)});
+const setP=p=>{st.p=p;mark();picks();keep()};
+$('sc').addEventListener('change',e=>{const m=/^g(\d)$/.exec(e.target.id);if(m){const i=+m[1],v=e.target.value;st.no[i]=v==='n'?1:0;if(v!=='n')st.g[i]=+v;e.target.classList.toggle('no',v==='n')}else st.l=e.target.value;st.mine=1;$('eg').hidden=true;N=20;run()});
+FS.forEach(i=>$(i).addEventListener('input',()=>{clearTimeout(tm);tm=setTimeout(()=>{st.f[i]=$(i).value;again()},i==='q'?140:0)}));
+document.addEventListener('toggle',e=>{const d=e.target;if(!d.matches?.('.d details'))return;const c=d.closest('.d');c.classList.toggle('op',d.open);if(d.open&&!d.querySelector('.more'))d.insertAdjacentHTML('beforeend',detail(by[c.dataset.i]))},true);
+document.addEventListener('click',e=>{if(e.target.tagName==='DIALOG')return e.target.close();const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+  if(d.open){if(d.open==='dg')$('like').open=b.id==='idk';$(d.open).showModal();$(d.open).querySelector('.db').scrollTop=0;if(b.id==='idk')$('like').scrollIntoView()}
+  else if(b.id==='igo'){st.gd=1;again();$('res').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}else if(b.id==='iedit'){st.gd=0;again();$('igo').focus({preventScroll:true})}else if('close'in d)b.closest('dialog').close();
+  else if('undo'in d){$('toast').hidden=true;undo?.()}
+  else if(d.p){const old=[...st.p];if(old.includes(d.p)){setP(old.filter(x=>x!==d.p));toast('已移除'+by[d.p].n,'復原',()=>setP(old))}else if(old.length>=6)toast('六個志願滿了，先移除一個。','看志願',()=>innerWidth<=940?$('dp').showModal():document.querySelector('aside').scrollIntoView({block:'nearest'}));else{setP([...old,d.p]);toast(`已加入，還可以選 ${5-old.length} 個`)}}
+  else if('empty'in d){const old=[...st.p];setP([]);toast('已清空志願','復原',()=>setP(old))}
+  else if(d.plan){st.plan=d.plan;picks();keep()}
+  else if(d.go){b.closest('dialog')?.close();st.v=d.go;st.f.q='';st.f.oth='';fill();again();$('res').scrollIntoView()}
+  else if(d.oth){st.f.oth=d.oth;fill();again();$('res').scrollIntoView()}
+  else if(d.all){st.v=d.all;again();$('res').scrollIntoView()}
+  else if(b.id==='thm'){const t=dark()?'light':'dark';setMy(t===auto()?'':t)}
+  else if(b.id==='how')welcome(0)
+  else if(d.v){st.v=d.v;again()}
+  else if(d.g){st.a=st.a.includes(d.g)?st.a.filter(x=>x!==d.g):[...st.a,d.g];A('[data-g]').forEach(c=>c.setAttribute('aria-pressed',st.a.includes(c.dataset.g)));majors();again()}
+  else if(d.m){const m=+d.m;st.m=st.m.includes(m)?st.m.filter(x=>x!==m):[...st.m,m];A(`[data-m="${m}"]`).forEach(c=>c.setAttribute('aria-pressed',st.m.includes(m)));again()}
+  else if(d.off){const[k,v]=d.off.split(':');if(k==='a')st.a=st.a.filter(x=>x!==v);else{st.f[v]='';fill()}groups();again()}
+  else if(b.id==='gclr'){st.a=[];st.m=[];groups();again()}
+  else if(b.id==='fclr'){st.f={q:st.f.q};fill();again()}
+  else if('clear'in d){st.f={q:st.f.q};st.a=[];st.m=[];fill();groups();again()}
+  else if(b.id==='more'){N+=20;list()}
+  else if('copy'in d){const T=st.p.map((i,n)=>{const e=by[i];return`${n+1}. ${SC(e).f} ${e.n}（${i}）${TN[e.j.t]}，${days(e)}`}).join('\n');navigator.clipboard.writeText(T).then(()=>toast('已複製六志願清單'),()=>toast('這個瀏覽器不能複製，請改用截圖'))}});
+$('reg').innerHTML=['','北北基','桃竹苗','中彰投','雲嘉南','高屏','宜花東','離島'].map(r=>`<option value="${r}">${r||'全部地區'}</option>`).join('');A('.dh .x').forEach(x=>x.innerHTML=I.x);
+// 深淺色：預設跟著裝置；按鈕選的和裝置相同時，就恢復自動
+const RT=document.documentElement,MQ=matchMedia('(prefers-color-scheme:dark)'),auto=()=>RT.dataset.theme||(MQ.matches?'dark':'light'),dark=()=>(RT.dataset.my||auto())==='dark';
+const icon=()=>{const k=dark();$('thm').innerHTML=(k?'<svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="9" r="3.4"/><path d="M9 1.2v1.6M9 15.2v1.6M1.2 9h1.6M15.2 9h1.6M3.5 3.5l1.1 1.1M13.4 13.4l1.1 1.1M14.5 3.5l-1.1 1.1M4.6 13.4l-1.1 1.1"/></svg>淺色':'<svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M15.5 10.8A6.8 6.8 0 0 1 7.2 2.5a6.8 6.8 0 1 0 8.3 8.3z"/></svg>深色');$('thm').setAttribute('aria-label',k?'切換成淺色':'切換成深色')};
+const setMy=t=>{if(t)RT.dataset.my=t;else delete RT.dataset.my;try{t?localStorage.setItem('apply116theme',t):localStorage.removeItem('apply116theme')}catch(e){}icon()};
+MQ.addEventListener('change',icon);new MutationObserver(icon).observe(RT,{attributes:true,attributeFilter:['data-theme']});icon();
+// 歡迎頁：第一次打開才出現，之後從「使用說明」看
+$('rg').innerHTML=Object.entries(RG).map(([t,[l,a,b]])=>`<span class="tag t-${t}">${TN[t]}</span><span class="tr t-${t}" aria-hidden="true"><i style="left:${a*10}%;width:${(b-a)*10}%"></i></span><span>${l}</span>`).join('');
+const welcome=first=>{$('wgo').textContent=first?'開始使用':'關閉說明';$('dw').showModal();$('dw').querySelector('.db').scrollTop=0;$('dwh').focus({preventScroll:true})};
+$('dw').addEventListener('close',()=>{try{localStorage.setItem('apply116seen','1')}catch(e){}});
+let seen=null;try{seen=localStorage.getItem('apply116seen')}catch(e){}if(!seen)welcome(1);
+const boot=h=>{if(h&&h.g)norm(h);sheet();fill();Promise.all(['data.json','schools.json','majors.json'].map(u=>window.DATA?window.DATA[u]:fetch(u).then(r=>{if(!r.ok)throw 0;return r.json()}))).then(([d,s,m])=>{D=d;S=s;M=m;D.forEach(e=>by[e.i]=e);groups();run()}).catch(()=>{$('head').textContent='校系資料沒有讀到';$('exp').textContent='請檢查網路，再重新整理這一頁。'})};
+window.claude?.hot?.snapshot?.(()=>st);
+window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data);
+}
+</script></body></html>
