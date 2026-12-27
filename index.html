@@ -16,17 +16,17 @@ button,select,input{font:inherit;color:inherit}button{cursor:pointer}a{color:inh
 .in{max-width:1140px;margin:auto;padding-inline:16px}.s{font-size:14px;color:var(--soft)}
 .b{min-height:44px;padding:8px 16px;border:1px solid var(--line);border-radius:4px;background:var(--card);font-weight:500}.b:hover{border-color:var(--ink)}.b.pri{background:var(--ink);border-color:var(--ink);color:var(--on)}.b.has{border-color:var(--ink);font-weight:700}
 :focus-visible{outline:2px solid var(--hi);outline-offset:2px}
-.t-safe{--c:var(--safe)}.t-mid{--c:var(--mid)}.t-even{--c:var(--even)}.t-hard{--c:var(--hard)}.t-rush{--c:var(--rush)}.t-low,.t-only,.t-na,.t-fail{--c:var(--soft)}
+.t-safe{--c:var(--safe)}.t-mid{--c:var(--mid)}.t-even{--c:var(--even)}.t-hard{--c:var(--hard)}.t-rush{--c:var(--rush)}.t-wait,.t-low,.t-only,.t-na,.t-fail{--c:var(--soft)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style></head><body>
 <style>
-header{padding-top:12px}.hd{display:flex;align-items:center;justify-content:space-between;gap:8px}.tl{display:flex;gap:14px;flex:none}.tl button{border:0;background:none;min-height:44px;padding:0;font-size:14px;display:inline-flex;align-items:center;gap:5px;white-space:nowrap}.tl button:hover{text-decoration:underline;text-underline-offset:4px}.tl svg{width:17px}.sc{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;margin-top:12px}
+header{padding-top:12px}.eg{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:44px}.eg .lk{font-size:14px;margin-left:auto;flex:none}.hd{display:flex;align-items:center;justify-content:space-between;gap:8px}.tl{display:flex;gap:14px;flex:none}.tl button{border:0;background:none;min-height:44px;padding:0;font-size:14px;display:inline-flex;align-items:center;gap:5px;white-space:nowrap}.tl button:hover{text-decoration:underline;text-underline-offset:4px}.tl svg{width:17px}.sc{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;margin-top:2px}
 .sc label{background:var(--card);border:1px solid var(--line);border-radius:4px;padding:6px 10px 4px;position:relative;font-size:14px;color:var(--soft);display:block}.sc label:focus-within{outline:2px solid var(--hi);outline-offset:1px}
 .sc select{appearance:none;display:block;width:100%;border:0;background:none;font-size:26px;font-weight:700;line-height:1.3;padding:0;min-height:38px;color:var(--ink);outline:0;cursor:pointer}.sc select option{font-size:16px;background:var(--card)}
 .sc svg{position:absolute;right:9px;bottom:17px;width:12px;pointer-events:none}.sc select.no{font-size:18px;color:var(--soft)}
 @media(max-width:700px){.sc{grid-template-columns:repeat(3,minmax(0,1fr))}.sc label:last-child{grid-column:1/-1;display:flex;align-items:center;gap:10px;padding-block:3px}.sc label:last-child select{font-size:16px;width:auto;flex:1}.sc label:last-child svg{bottom:19px}}
 </style>
-<header class="in"><div class="hd"><h1>我的學測級分</h1><div class="tl"><button id="how">使用說明</button><button id="thm"></button></div></div><p class="s" id="eg">這是範例，點數字改成你的級分。</p><div class="sc" id="sc"></div></header>
+<header class="in"><div class="hd"><h1>我的學測級分</h1><div class="tl"><button id="how">使用說明</button><button id="thm"></button></div></div><div class="eg"><p class="s" id="eg" aria-live="polite"></p><button class="lk" id="sclr" hidden>清空級分</button></div><div class="sc" id="sc"></div></header>
 <style>
 .int{margin-top:26px}.gi{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px;margin-top:12px}
 .c{min-height:44px;padding:6px 13px;border:1px solid var(--line);border-radius:4px;background:var(--card);font-size:15px}.c:hover{border-color:var(--ink)}.c[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--on);font-weight:700}.gi .c{padding-inline:4px}
@@ -125,7 +125,7 @@ footer{border-top:1px solid var(--line);padding-block:20px 100px}footer summary{
 <label>限特殊身分的組<select id="lim"><option value="">不顯示</option><option value="all">一起顯示</option></select></label></div><div class="df"><button class="b" id="fclr">清除</button><button class="b pri" data-close id="fok"></button></div></dialog>
 <dialog id="dp" aria-labelledby="dph"><div class="dh"><h2 id="dph">我的志願</h2><button class="x" data-close aria-label="關閉"></button></div><div class="db pkb"></div></dialog>
 <dialog id="dw" aria-labelledby="dwh"><div class="db"><div class="wl"><h2 id="dwh" tabindex="-1" style="outline:0">116 個申選填模擬</h2><p class="ld">輸入學測級分，看個人申請第一階段哪些校系有機會過。</p>
-<div class="wg"><section><h3>怎麼用</h3><ol><li><b>輸入級分</b>點數字改成你的學測級分，沒考的科目選「沒考」。</li><li><b>選有興趣的學群</b>可以選好幾個，還沒決定就先看全部。</li><li><b>挑六個志願</b>按「加入志願」，會幫你檢查同校限填和面試撞期。</li></ol></section>
+<div class="wg"><section><h3>怎麼用</h3><ol><li><b>輸入級分</b>六科都選好你的學測級分，沒考的科目選「沒考」。</li><li><b>選有興趣的學群</b>可以選好幾個，還沒決定就先看全部。</li><li><b>挑六個志願</b>按「加入志願」，會幫你檢查同校限填和面試撞期。</li></ol></section>
 <section><h3>分級怎麼看</h3><div class="rg" id="rg"></div><p class="s" style="margin-top:10px">「幾成」是過去同樣情況的人，通過第一階段的比例。</p></section></div>
 <section class="wn"><h3>開始前請先知道</h3><ul><li>只估第一階段，過了第一階段不代表會錄取。</li><li>結果僅供參考，報名以甄選委員會的簡章和校系分則為準。</li><li>目前用 115 年的成績分布估算，2 月 25 日 116 年成績公布後才會更新。</li><li>你填的級分只存在這台裝置，不會上傳。</li></ul></section></div></div><div class="df"><button class="b pri" data-close id="wgo">開始使用</button></div></dialog>
 <div id="toast" role="status" hidden></div>
@@ -134,7 +134,7 @@ footer{border-top:1px solid var(--line);padding-block:20px 100px}footer summary{
 const $=i=>document.getElementById(i),A=s=>[...document.querySelectorAll(s)],SUB=['國文','英文','數A','數B','社會','自然'],SH=['國','英','數A','數B','社','自'];
 // 115 學年度五標（底、後、均、前、頂），116 成績公布後改這裡
 const STD=[[7,9,10,12,13],[3,5,8,11,13],[4,5,8,10,12],[2,3,5,9,11],[7,8,10,12,13],[5,7,9,12,13]],LV=['','底標','後標','均標','前標','頂標'];
-const TN={safe:'安全',mid:'穩妥',even:'標準',hard:'挑戰',rush:'衝刺',low:'機會低',only:'只看檢定',na:'無法預估',fail:'檢定沒過'};
+const TN={safe:'安全',mid:'穩妥',even:'標準',hard:'挑戰',rush:'衝刺',low:'機會低',only:'只看檢定',na:'無法預估',fail:'檢定沒過',wait:'填完級分才能預估'};
 const EXP={rec:'先列最有把握的，再往下列到要拚的。除了安全，每一級建議從最難的挑。',safe:'過去三年同樣的情況，95% 以上都會過。',mid:'過去三年同樣的情況，大約 8～9 成會過。',even:'過去三年同樣的情況，大約 5～6 成會過。',hard:'過去三年同樣的情況，大約 2～3 成會過。',rush:'過去三年同樣的情況，大約 1～2 成會過，拚拚看。',low:'過去三年同樣的情況，不到 1 成會過。',fail:'有科目沒到最低標準，報了也過不了第一階段。',na:'沒有足夠的往年資料，請直接看簡章。',only:'過檢定就能進第二階段。'};
 const GN=5,RG={safe:['9 成以上',9,10],mid:['約 7～9 成',7,9],even:['約 4～7 成',4,7],hard:['約 2.5～4 成',2.5,4],rush:['約 1～2.5 成',1,2.5],low:['不到 1 成',0,1]}; // 每組先列幾個；分級的機率範圍
 const ACT=[['把小程式寫到能跑','資訊'],['拆開機器，弄懂它怎麼動','工程'],['為一題數學或一個現象想很久','數理化'],['照顧生病或受傷的人','醫藥衛生'],['在實驗室看顯微鏡、養細胞','生命科學'],['種東西、照顧動物','生物資源'],['研究颱風、地震或海洋','地球環境'],['設計一個空間或一件產品','建築設計'],['畫畫、演奏、表演','藝術'],['聽人說心事，想懂他為什麼這樣想','社會心理'],['採訪、拍片或經營社群','大眾傳播'],['學一種新語言','外語'],['讀小說、歷史或哲學','文史哲'],['把難的東西教到別人懂','教育'],['為公共議題和人辯論','法政'],['帶團隊把一件事辦起來','管理'],['看懂財報、研究投資','財經'],['運動或規劃旅行','遊憩運動']];
@@ -144,9 +144,10 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 // 配法由 113–115 年回測選出（bt_six.py）：除了安全，每級從最難的挑
 const PL={sure:['穩一點',{safe:3,mid:1,even:2}],bal:['平衡',{safe:2,mid:2,even:2}],go:['想拚一個',{safe:2,mid:2,even:1,hard:1}]};
 const have=t=>st.p.filter(i=>by[i]&&by[i].j.t===t).length;
-const DEF={plan:'bal',g:[11,9,8,7,11,9],no:[0,0,0,0,0,0],l:'',v:'rec',gd:0,a:[],m:[],p:[],mine:0,f:{}};
+const DEF={plan:'bal',g:Array(6).fill(null),no:[0,0,0,0,0,0],l:'',v:'rec',gd:0,a:[],m:[],p:[],mine:0,f:{}};
 let st=structuredClone(DEF),D=[],S={},M={},N=20,by={},undo=null,tm,tt;
-const norm=h=>{st={...structuredClone(DEF),...h};if(!['rec','safe','mid','even','hard','rush'].includes(st.v))st.v='rec';if(!PL[st.plan])st.plan='bal';if(st.f.sort==='near')st.f.sort='';delete st.x};
+const norm=h=>{st={...structuredClone(DEF),...h};if(!['rec','safe','mid','even','hard','rush'].includes(st.v))st.v='rec';if(!PL[st.plan])st.plan='bal';if(st.f.sort==='near')st.f.sort='';if(!st.mine)st.g=[...DEF.g],st.no=[...DEF.no];delete st.x} // 沒動過級分的，不留舊版的範例數字
+const left=()=>SUB.filter((_,i)=>!st.no[i]&&st.g[i]==null);
 try{norm(JSON.parse(localStorage.getItem('apply116v1')||'{}'))}catch(e){}
 const keep=()=>{try{localStorage.setItem('apply116v1',JSON.stringify(st))}catch(e){}};
 const sc=i=>st.no[i]?null:st.g[i],SC=e=>S[e.i.slice(0,3)],sum=k=>k.reduce((a,x)=>a+(sc(x)??0),0),nm=k=>k.length===1?SUB[k[0]]:k.map(x=>SH[x]).join('');
@@ -186,7 +187,15 @@ const site=(h,e)=>'https://www.google.com/search?q='+encodeURIComponent(`site:${
 const links=e=>`<p class="lks">${e.o?`<a href="https://collego.edu.tw/Highschool/MajorIntro?current_major_id=${e.o}&collegeFrom=${e.g[0]}" target="_blank" rel="noopener">學什麼 ColleGo!</a>`:''}<a href="${e.b4?`https://guide.104.com.tw/career/schoolMajor/${e.b4[0]}/${e.b4[1]}/`:site('guide.104.com.tw/career',e)}" target="_blank" rel="noopener">出路 104</a>${e.ih?`<a href="https://ioh.tw/schools/${encodeURIComponent(e.ih[0])}/departments/${encodeURIComponent(e.ih[1])}" target="_blank" rel="noopener">學長姐心得 IOH</a>`:e.ig?`<a href="https://ioh.tw/departments/${encodeURIComponent(e.ig)}" target="_blank" rel="noopener">他校同系心得 IOH</a>`:`<a href="${site('ioh.tw',e)}" target="_blank" rel="noopener">學長姐心得 IOH</a>`}</p>`;
 const words=()=>(st.f.q||'').trim().toLowerCase().replace(/台/g,'臺').split(/\s+/).filter(Boolean);
 const pool=()=>{const f=st.f,q=words();return D.filter(e=>{const s=SC(e);return(f.lim==='all'||!e.a)&&(q.length||(!st.a.length||st.a.some(a=>{const g=GI(a);if(!e.g.includes(g))return false;const k=st.m.filter(m=>M[m][1].includes(g));return!k.length||k.includes(e.o)})))&&(!f.reg||s.r===f.reg)&&(!f.pub||(/^(國立|臺北市立)/.test(s.f)?'1':'0')===f.pub)&&(!f.pct||(f.pct==='hi'?e.p>=40:e.p<=20))&&q.every(w=>(s.f+s.n+e.n).toLowerCase().replace(/台/g,'臺').includes(w))})};
-function list(){const P=pool(),n={},R=['safe','mid','even','hard','rush'],q=words().length,oth=st.f.oth;P.forEach(e=>n[e.j.t]=(n[e.j.t]||0)+1);const rec=R.reduce((a,t)=>a+(n[t]||0),0);
+// 級分沒填完：先不列校系，避免把沒填當成沒考
+function wait(m){$('head').textContent='填完級分，就會列出校系';$('exp').textContent=m.length<6?`還有${m.join('、')}沒填。`:'六科都要選，沒考的科目選「沒考」。';for(const x of['seg','oth2','on','more'])$(x).hidden=true;document.querySelector('.find').hidden=true;
+  $('list').innerHTML='<li><button class="b" data-fill>去填級分</button></li>';$('igo').textContent='看有機會的校系';$('gok').textContent=$('fok').textContent='選好了';look()}
+const toFill=()=>{const i=SUB.indexOf(left()[0]);scrollTo({top:0});$('g'+i)?.focus({preventScroll:true})};
+// 學群那一區的顯示狀態
+function look(){$('imaj').hidden=!st.a.length;$('idk').hidden=!!st.a.length;$('iopen').hidden=!!st.gd;$('idone').hidden=!st.gd;
+  $('isum').innerHTML='<span class="s">有興趣的學群</span><br><b>'+(st.a.map(a=>{const m=st.m.filter(m=>M[m][1].includes(GI(a)));return a+(m.length?`（${m.map(x=>M[x][0]).join('、')}）`:'')}).join('、')||'還沒決定，先看全部')+'</b>'}
+function list(){const lf=left();if(lf.length)return wait(lf);$('on').hidden=false;document.querySelector('.find').hidden=false;
+  const P=pool(),n={},R=['safe','mid','even','hard','rush'],q=words().length,oth=st.f.oth;P.forEach(e=>n[e.j.t]=(n[e.j.t]||0)+1);const rec=R.reduce((a,t)=>a+(n[t]||0),0);
   // 查系名時不分級，全部列出，讓學生直接看到想念的系
   const all=q,L=P.filter(e=>all||(oth?e.j.t===oth:st.v==='rec'?R.includes(e.j.t):e.j.t===st.v)),k={diff:e=>e.df??9,safe:e=>-e.j.z,quota:e=>-e.q}[st.f.sort||'diff'];const lt=e=>['fail','na'].includes(e.j.t)?2:e.j.t==='low'?1:0;L.sort((a,b)=>lt(a)-lt(b)||k(a)-k(b)||(a.i<b.i?-1:1)); // 搜尋時先列過得了的
   $('head').textContent=all?`找到 ${L.length} 個校系`:oth?`${TN[oth]}的有 ${L.length} 個校系`:`${st.a.length?'有興趣的學群裡，':''}有機會的校系有 ${rec.toLocaleString()} 個`;
@@ -195,8 +204,7 @@ function list(){const P=pool(),n={},R=['safe','mid','even','hard','rush'],q=word
   // 「全部」依分級分組，從安全列到衝刺，每組先列幾個
   const grp=!all&&!oth&&st.v==='rec';$('list').innerHTML=(grp?R.map(t=>{const G=L.filter(e=>e.j.t===t);return G.length?`<li class="gh t-${t}"><h3>${TN[t]}</h3><span class="s">${RG[t][0]}會過，共 ${G.length} 個</span></li>${G.slice(0,GN).map(card).join('')}${G.length>GN?`<li class="gm t-${t}"><button class="b" data-all="${t}">看全部 ${G.length} 個${TN[t]}的校系</button></li>`:''}`:''}):L.slice(0,N).map(card)).join('')||`<li class="empty"><b>這裡沒有校系</b><p class="s">${all?'換個關鍵字，或清除其他條件再找。':'多選幾個學群，或看看其他機會等級。'}</p>${chips().length||st.a.length?'<button class="b" data-clear>清除所有條件</button>':''}</li>`;$('more').hidden=grp||L.length<=N;
   $('on').innerHTML=chips().map(([l,x])=>`<button data-off="${x}" aria-label="取消${l}">${l}${I.x}</button>`).join('');
-  $('igo').textContent=`看 ${rec.toLocaleString()} 個有機會的校系`;$('imaj').hidden=!st.a.length;$('idk').hidden=!!st.a.length;$('iopen').hidden=!!st.gd;$('idone').hidden=!st.gd;
-  $('isum').innerHTML='<span class="s">有興趣的學群</span><br><b>'+(st.a.map(a=>{const m=st.m.filter(m=>M[m][1].includes(GI(a)));return a+(m.length?`（${m.map(x=>M[x][0]).join('、')}）`:'')}).join('、')||'還沒決定，先看全部')+'</b>';
+  $('igo').textContent=`看 ${rec.toLocaleString()} 個有機會的校系`;look();
   const fc=['reg','pub','pct','oth','lim'].filter(x=>st.f[x]).length;$('bf').textContent=fc?`篩選 ${fc}`:'篩選';$('bf').classList.toggle('has',!!fc);
   $('gok').textContent=$('fok').textContent=`看 ${L.length.toLocaleString()} 個校系`}
 const chips=()=>[...['reg','pub','pct','oth','lim'].filter(x=>st.f[x]).map(x=>[$(x).selectedOptions[0].text.replace(/（.*/,''),'f:'+x])];
@@ -208,7 +216,7 @@ function picks(){const P=st.p.map(i=>by[i]).filter(Boolean),bad=[],ok=[],g={},n=
   const fm={};P.forEach(e=>e.r&&(fm[e.r]??=[]).push(e));for(const k in fm)if(fm[k].length>1)bad.push(`${fm[k].map(n).join('、')}是同一系的不同組，只能擇一組報名。`);
   const Q=P.filter(e=>e.d.length),clash=squeeze(Q);if(clash)bad.push(`${clash.e.map(n).join('、')}的面試都擠在 5/${clash.d.join('、')}，最多大約只能去 ${clash.d.length} 個。`);
   const c=t=>P.filter(e=>e.j.t===t).length,fl=c('fail');if(fl)bad.push(`有 ${fl} 個檢定沒過，報了也過不了第一階段。`);
-  if(P.length>=5&&!(c('safe')+c('only')))bad.push('還沒有「安全」的校系，建議至少放一個。');if(P.length&&!bad.length)ok.push(Q.length>1?'限填和分組都沒問題，面試日期也排得開。':'目前沒有要注意的地方。');
+  if(P.length>=5&&!c('wait')&&!(c('safe')+c('only')))bad.push('還沒有「安全」的校系，建議至少放一個。');if(P.length&&!bad.length)ok.push(Q.length>1?'限填和分組都沒問題，面試日期也排得開。':'目前沒有要注意的地方。');
   const ds=[...new Set(P.flatMap(e=>e.d))].sort((a,b)=>a-b),fee=P.reduce((a,e)=>a+e.f,0),h=`<h2 class="pt">我的志願 ${P.length}／6</h2>${bad.length||ok.length?`<ul class="is">${bad.map(x=>`<li class="r">${I.ng}<span>${esc(x)}</span></li>`).join('')}${ok.map(x=>`<li>${I.ok}<span>${x}</span></li>`).join('')}</ul>`:'<p class="s" style="margin:4px 0 10px">看到喜歡的系就按「加入志願」，這裡會幫你檢查限填和面試撞期。</p>'}
 <h3>六個怎麼配</h3><div class="plan" role="group" aria-label="配法">${Object.entries(PL).map(([k,[n]])=>`<button class="c" data-plan="${k}" aria-pressed="${st.plan===k}">${n}</button>`).join('')}</div>
 <div class="qt">${['rush','hard','even','mid','safe'].filter(t=>PL[st.plan][1][t]||have(t)).map(t=>{const q=PL[st.plan][1][t]||0,v=have(t);return`<button class="t-${t}" data-go="${t}"><b>${TN[t]}</b><span class="bx" aria-hidden="true">${Array.from({length:Math.max(q,v)},(_,i)=>`<i class="${i<v?'f':''}${i>=q?' ov':''}"></i>`).join('')}</span><span class="qn">${v}／${q}</span><span class="qa">${v<q?'去挑':v>q?`多 ${v-q} 個`:'選好了'}</span></button>`}).join('')}</div>
@@ -217,8 +225,9 @@ function picks(){const P=st.p.map(i=>by[i]).filter(Boolean),bad=[],ok=[],g={},n=
 ${P.length?`<h3>接下來的日子</h3><dl class="day"><dt>3/23–24</dt><dd>報名，填這六個</dd><dt>3/30</dt><dd>第一階段放榜</dd><dt>5/${Math.min(...P.map(e=>e.u))}</dt><dd>最早一份審查資料截止</dd>${ds.length?`<dt>5/${ds.length>1?ds[0]+'–'+ds.at(-1):ds[0]}</dt><dd>面試期間</dd>`:''}</dl><p class="s" style="margin-top:8px">六個都參加第二階段，甄試費共約 ${fee.toLocaleString()} 元（不含第一階段報名費）。</p><button class="b pri" data-copy>複製清單給老師或家人</button><button class="b" data-empty>清空志願</button>`:''}`.replace('六個都參加',P.length<6?'這些都參加':'六個都參加');
   A('.pkb').forEach(x=>x.innerHTML=h);const t=document.querySelector('#dp .pt');if(t)t.remove();$('dph').textContent=`我的志願 ${P.length}／6`;
   $('fab').innerHTML=`<span class="sl" aria-hidden="true">${Array.from({length:6},(_,i)=>`<i class="${i<P.length?'f':''}"></i>`).join('')}</span><span>志願 ${P.length}／6${bad.length?`，${bad.length} 件要注意`:''}</span><span class="go">查看</span>`}
-function run(){D.forEach(e=>e.j=judge(e));list();picks();keep()}
-function sheet(){$('eg').hidden=!!st.mine;$('sc').innerHTML=SUB.map((s,i)=>`<label>${s}<select id="g${i}" class="${st.no[i]?'no':''}">${Array.from({length:16},(_,x)=>`<option value="${15-x}">${15-x}</option>`).join('')}<option value="n">沒考</option></select>${I.dn}</label>`).join('')+`<label>英聽<select id="eng"><option value="">未填</option><option>A</option><option>B</option><option>C</option><option value="F">F</option></select>${I.dn}</label>`;SUB.forEach((_,i)=>$('g'+i).value=st.no[i]?'n':st.g[i]);$('eng').value=st.l}
+function run(){const w=left().length;D.forEach(e=>e.j=w?{t:'wait',z:0,why:[]}:judge(e));list();picks();keep()}
+function hint(){const m=left();$('eg').textContent=m.length===6?'選你的級分，沒考的科目選「沒考」。':m.length?`還有${m.join('、')}沒填。`:'';$('sclr').hidden=m.length===6}
+function sheet(){hint();$('sc').innerHTML=SUB.map((s,i)=>`<label>${s}<select id="g${i}" class="${sc(i)==null?'no':''}"><option value="">請選</option>${Array.from({length:16},(_,x)=>`<option value="${15-x}">${15-x}</option>`).join('')}<option value="n">沒考</option></select>${I.dn}</label>`).join('')+`<label>英聽<select id="eng"><option value="">未填</option><option>A</option><option>B</option><option>C</option><option value="F">F</option></select>${I.dn}</label>`;SUB.forEach((_,i)=>$('g'+i).value=st.no[i]?'n':st.g[i]??'');$('eng').value=st.l;$('eng').classList.toggle('no',!st.l)}
 function groups(){$('gi').innerHTML=$('gs').innerHTML=GR.map(g=>`<button class="c" data-g="${g}" aria-pressed="${st.a.includes(g)}">${g}</button>`).join('');$('acts').innerHTML=ACT.map(([a,g])=>`<button class="c" data-g="${g}" aria-pressed="${st.a.includes(g)}">${a}</button>`).join('');majors()}
 function majors(){st.m=st.m.filter(m=>M[m]&&M[m][1].some(g=>st.a.some(a=>GI(a)===g)));$('ms').innerHTML=st.a.map(a=>{const L=Object.keys(M).filter(m=>M[m][1].includes(GI(a)));return L.length?`<h3>${a}裡特別想看</h3><div class="ch">${L.map(m=>`<button class="c" data-m="${m}" aria-pressed="${st.m.includes(+m)}">${M[m][0]}</button>`).join('')}</div>`:''}).join('')}
 const FS=['q','reg','pub','pct','sort','lim','oth'],fill=()=>FS.forEach(i=>$(i).value=st.f[i]||$(i).options?.[0].value||'');
@@ -226,11 +235,13 @@ const again=()=>{N=20;list();keep()};
 function toast(t,label,fn){clearTimeout(tt);undo=fn;const T=$('toast');(document.querySelector('dialog[open]')||document.body).append(T);T.innerHTML=`<span>${esc(t)}</span>${label?`<button data-undo>${label}</button>`:''}`;T.hidden=false;tt=setTimeout(()=>T.hidden=true,6000)}
 const mark=()=>A('#list [data-p]').forEach(b=>{const on=st.p.includes(b.dataset.p);b.classList.toggle('pri',on);b.textContent=on?'已加入':'加入志願';b.setAttribute('aria-pressed',on)});
 const setP=p=>{st.p=p;mark();picks();keep()};
-$('sc').addEventListener('change',e=>{const m=/^g(\d)$/.exec(e.target.id);if(m){const i=+m[1],v=e.target.value;st.no[i]=v==='n'?1:0;if(v!=='n')st.g[i]=+v;e.target.classList.toggle('no',v==='n')}else st.l=e.target.value;st.mine=1;$('eg').hidden=true;N=20;run()});
+$('sc').addEventListener('change',e=>{const m=/^g(\d)$/.exec(e.target.id);if(m){const i=+m[1],v=e.target.value;st.no[i]=v==='n'?1:0;if(v!=='n')st.g[i]=v===''?null:+v;e.target.classList.toggle('no',sc(i)==null)}else{st.l=e.target.value;e.target.classList.toggle('no',!st.l)}st.mine=1;hint();N=20;run()});
 FS.forEach(i=>$(i).addEventListener('input',()=>{clearTimeout(tm);tm=setTimeout(()=>{st.f[i]=$(i).value;again()},i==='q'?140:0)}));
 document.addEventListener('toggle',e=>{const d=e.target;if(!d.matches?.('.d details'))return;const c=d.closest('.d');c.classList.toggle('op',d.open);if(d.open&&!d.querySelector('.more'))d.insertAdjacentHTML('beforeend',detail(by[c.dataset.i]))},true);
 document.addEventListener('click',e=>{if(e.target.tagName==='DIALOG')return e.target.close();const b=e.target.closest('button');if(!b)return;const d=b.dataset;
   if(d.open){if(d.open==='dg')$('like').open=b.id==='idk';$(d.open).showModal();$(d.open).querySelector('.db').scrollTop=0;if(b.id==='idk')$('like').scrollIntoView()}
+  else if('fill'in d||b.id==='igo'&&left().length)toFill()
+  else if(b.id==='sclr'){const o=[st.g,st.no,st.l],set=(g,n,l)=>{st.g=g;st.no=n;st.l=l;N=20;sheet();run()};set([...DEF.g],[...DEF.no],'');toast('已清空級分','復原',()=>set(...o))}
   else if(b.id==='igo'){st.gd=1;again();$('res').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}else if(b.id==='iedit'){st.gd=0;again();$('igo').focus({preventScroll:true})}else if('close'in d)b.closest('dialog').close();
   else if('undo'in d){$('toast').hidden=true;undo?.()}
   else if(d.p){const old=[...st.p];if(old.includes(d.p)){setP(old.filter(x=>x!==d.p));toast('已移除'+by[d.p].n,'復原',()=>setP(old))}else if(old.length>=6)toast('六個志願滿了，先移除一個。','看志願',()=>innerWidth<=940?$('dp').showModal():document.querySelector('aside').scrollIntoView({block:'nearest'}));else{setP([...old,d.p]);toast(`已加入，還可以選 ${5-old.length} 個`)}}
@@ -249,7 +260,7 @@ document.addEventListener('click',e=>{if(e.target.tagName==='DIALOG')return e.ta
   else if(b.id==='fclr'){st.f={q:st.f.q};fill();again()}
   else if('clear'in d){st.f={q:st.f.q};st.a=[];st.m=[];fill();groups();again()}
   else if(b.id==='more'){N+=20;list()}
-  else if('copy'in d){const T=st.p.map((i,n)=>{const e=by[i];return`${n+1}. ${SC(e).f} ${e.n}（${i}）${TN[e.j.t]}，${days(e)}`}).join('\n');navigator.clipboard.writeText(T).then(()=>toast('已複製六志願清單'),()=>toast('這個瀏覽器不能複製，請改用截圖'))}});
+  else if('copy'in d){const T=st.p.map((i,n)=>{const e=by[i];return`${n+1}. ${SC(e).f} ${e.n}（${i}）${e.j.t==='wait'?'':TN[e.j.t]+'，'}${days(e)}`}).join('\n');navigator.clipboard.writeText(T).then(()=>toast('已複製六志願清單'),()=>toast('這個瀏覽器不能複製，請改用截圖'))}});
 $('reg').innerHTML=['','北北基','桃竹苗','中彰投','雲嘉南','高屏','宜花東','離島'].map(r=>`<option value="${r}">${r||'全部地區'}</option>`).join('');A('.dh .x').forEach(x=>x.innerHTML=I.x);
 // 深淺色：預設跟著裝置；按鈕選的和裝置相同時，就恢復自動
 const RT=document.documentElement,MQ=matchMedia('(prefers-color-scheme:dark)'),auto=()=>RT.dataset.theme||(MQ.matches?'dark':'light'),dark=()=>(RT.dataset.my||auto())==='dark';
