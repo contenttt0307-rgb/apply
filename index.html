@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="zh-Hant"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Vu3abyPQpLXgRLBYTrnfpY3osxMQwJC4PufBVMm2/3w=' 'sha256-uD1ze+Q+QyZ7a6IzLK+RxDYwRDgIzLjD77W217euSxk='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; connect-src 'self'; img-src data:; base-uri 'none'; form-action 'none'">
 <title>116學年度個人申請</title>
 <meta name="claude:search" content="116 學年度大學個人申請的選填模擬工具。學生選好學測級分，就看到有機會的校系，以及每個系最緊的一關差幾級分，可依學群和縣市篩選，校系依安全到衝刺分組列出，再挑出六個志願，檢查同校限填、面試撞期和後續日期。打開先看到首頁和使用說明，可切換深色或淺色。又稱落點分析、志願選填網頁。米白紙張底、深灰字的簡潔介面。">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -21,14 +22,14 @@ button,select,input{font:inherit;color:inherit}button{cursor:pointer}button,a,su
 </style></head><body>
 <a class="skip" href="#res">跳到校系清單</a>
 <style>
-header{padding-top:12px}.eg{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:44px}.eg .lk{font-size:14px;margin-left:auto;flex:none}.hd{display:flex;align-items:center;justify-content:space-between;gap:8px}.tl{display:flex;gap:14px;flex:none}.tl button{min-width:44px;justify-content:center;border:0;background:none;min-height:44px;padding:0;font-size:14px;display:inline-flex;align-items:center;gap:5px;white-space:nowrap}.tl button:hover{text-decoration:underline;text-underline-offset:4px}.tl svg{width:17px}.sc{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;margin-top:2px}
+header{padding-top:12px}.eg{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:44px}.eg .s{flex:1}.eg .lk{font-size:14px;flex:none}.hd{display:flex;align-items:center;justify-content:space-between;gap:8px}.tl{display:flex;gap:14px;flex:none}.tl button{min-width:44px;justify-content:center;border:0;background:none;min-height:44px;padding:0;font-size:14px;display:inline-flex;align-items:center;gap:5px;white-space:nowrap}.tl button:hover{text-decoration:underline;text-underline-offset:4px}.tl svg{width:17px}.sc{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;margin-top:2px}
 .sc label{background:var(--card);border:1px solid var(--line);border-radius:4px;padding:6px 10px 4px;position:relative;font-size:14px;color:var(--soft);display:block}.sc label:focus-within{outline:2px solid var(--hi);outline-offset:1px}
 .sc select{appearance:none;display:block;width:100%;border:0;background:none;font-size:26px;font-weight:700;line-height:1.3;padding:0;min-height:38px;color:var(--ink);outline:0;cursor:pointer}.sc select option{font-size:16px;background:var(--card)}
 .sc svg{position:absolute;right:9px;bottom:17px;width:12px;pointer-events:none}.sc select.no{font-size:18px;color:var(--soft)}.sc label>select{position:relative;width:calc(100% + 20px);margin:-29px -10px -4px;padding:29px 10px 4px;min-height:71px}
 #sx{margin-top:10px;display:grid;gap:8px}.xt{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.xf{background:var(--card);border:1px solid var(--line);border-radius:4px;padding:12px 14px}.xf>div{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}.xf label{font-size:15px;font-weight:500;display:flex;align-items:center;gap:8px}.xf :is(input,select){min-height:46px;border:1px solid var(--line);border-radius:4px;background:var(--bg);padding:6px 10px;font-size:18px;font-weight:700}.xf input{width:6.5em}.xf .s{margin-top:8px}.xf [aria-invalid=true]{border-color:var(--hi)}.xf h3{font-size:16px}.xf .xt{margin-top:8px}.xf>.kf{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:10px;margin-top:12px}.xf .kf label{display:block}.xf .kf :is(input,select){display:block;width:100%;margin-top:3px}.xf .kf .mi{grid-column:span 2}.xf .er{color:var(--hi);font-weight:700}.xf .er:empty{display:none}.xf>.xh{justify-content:space-between;flex-wrap:nowrap}.xh .s{margin-top:2px}.xh .b{flex:none}.xf .xd{margin-top:12px}.xf input::placeholder{color:var(--soft);opacity:1;font-weight:400}
 @media(max-width:700px){.sc{grid-template-columns:repeat(3,minmax(0,1fr))}.sc label:last-child{grid-column:1/-1;display:flex;align-items:center;gap:10px;padding-block:3px}.sc label:last-child{min-height:46px}.sc label:last-child>select{position:absolute;inset:0;margin:0;width:100%;height:100%;min-height:0;padding:0 10px 0 52px;font-size:16px}.sc label:last-child svg{bottom:19px}}
 </style>
-<header class="in"><div class="hd"><h1>我的學測級分</h1><div class="tl"><button id="how">回首頁</button><button id="thm"></button></div></div><div class="eg"><p class="s" id="eg" aria-live="polite"></p><button class="lk" id="sclr" hidden>清空級分</button></div><div class="sc" id="sc"></div><div id="sx"></div></header>
+<header class="in"><div class="hd"><h1>我的學測級分</h1><div class="tl"><button id="how">回首頁</button><button id="thm"></button></div></div><div class="eg"><p class="s" id="eg" aria-live="polite"></p><button class="lk" id="sclr" hidden>清空級分</button><button class="lk" data-open="dx" data-used hidden>清除全部資料</button></div><div class="sc" id="sc"></div><div id="sx"></div></header>
 <style>
 .int{margin-top:26px}.gi{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px;margin-top:12px}
 .c{min-height:44px;padding:6px 13px;border:1px solid var(--line);border-radius:4px;background:var(--card);font-size:15px}.c:hover{border-color:var(--ink)}.c[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--on);font-weight:700}.gi .c{padding-inline:4px}
@@ -87,8 +88,8 @@ dialog{border:0;padding:0;background:var(--bg);color:var(--ink);width:min(620px,
 #dw{width:100%;height:100%;max-height:none;margin:0;border-radius:0}#dw .db{padding:0}.wl{max-width:920px;margin:auto;padding:clamp(24px,6vh,64px) 20px 28px}.wl h2{font-size:clamp(30px,6vw,44px);line-height:1.15}.wl .ld{font-size:18px;margin-top:10px;max-width:30em}
 .wg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 48px;margin-top:32px}.wl h3{font-size:18px;margin-bottom:10px}.wl ol{margin:0;padding-left:1.4em;display:grid;gap:10px}.wl li b{display:block}
 .rg{display:grid;grid-template-columns:4.4em minmax(0,1fr) 6.6em;gap:9px 12px;align-items:center;font-size:15px}.tag{font-size:14px;font-weight:700;text-align:center}.tr{height:10px;border-radius:2px;background:var(--line);position:relative}.tr i{position:absolute;inset-block:0;border-radius:2px;background:var(--c)}.wn{border-top:1px solid var(--line);margin-top:32px;padding-top:20px}.wn ul{padding-left:1.2em;display:grid;gap:6px;max-width:44em}
-#dw .df{justify-content:center}#dw .df .pri{flex:0 1 320px;min-height:50px}@media(max-width:700px){.wg{grid-template-columns:minmax(0,1fr)}}
-#dc{width:min(480px,100%)}#dc .db p+.cn{margin:10px 0 12px}.cn{padding-left:1.2em;display:grid;gap:6px}#dc .db p b{font-weight:700}
+#dw .df{justify-content:center}#dw .df .pri{flex:0 1 320px;min-height:50px}@media(max-width:700px){.wg{grid-template-columns:minmax(0,1fr)}}#dw .df .b:not(.pri){flex:none;white-space:nowrap}
+#dc,#dx{width:min(480px,100%)}#dx p+p{margin-top:8px}#dc .db p+.cn{margin:10px 0 12px}.cn{padding-left:1.2em;display:grid;gap:6px}#dc .db p b{font-weight:700}
 #toast{position:fixed;left:50%;bottom:84px;transform:translateX(-50%);z-index:9;background:var(--ink);color:var(--on);border-radius:4px;padding:6px 8px 6px 16px;display:flex;gap:10px;align-items:center;width:max-content;max-width:calc(100vw - 32px)}#toast button{border:0;background:none;color:inherit;font-weight:700;min-height:44px;padding:0 10px;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
 footer{border-top:1px solid var(--line);padding-block:20px 100px}footer summary{min-height:44px;cursor:pointer;font-weight:500}footer p{max-width:44em;font-size:15px;margin-bottom:10px}footer h3{font-size:15px;font-weight:600;margin:14px 0 4px}footer .note{color:var(--soft);font-size:14px}footer details+details{margin-top:4px}
 </style>
@@ -121,7 +122,7 @@ footer{border-top:1px solid var(--line);padding-block:20px 100px}footer summary{
 <p>預估是依過去的資料推算，每年報名的人不同，實際門檻可能差 1 到 2 級分，多科加總會差更多。「約幾成」是過去同樣情況的平均，不是保證。</p>
 <p>這裡只估第一階段篩選，不含第二階段的審查、面試和筆試，過了第一階段不代表會錄取。</p>
 <p>目前的檢定標準和級分分布以 115 年為準，116 年學測成績 2 月 25 日公布後才會更新。報名前請一定要以甄選委員會公告的校系分則和簡章為準，並和導師、輔導老師討論。</p>
-<p>你填的級分只存在這台裝置，不會上傳。</p>
+<p>你填的級分只存在這台裝置，不會上傳。用學校或別人的電腦時，離開前請按「清除全部資料」。</p>
 </details>
 <details><summary>資料來源</summary>
 <p>大學甄選入學委員會：116 校系分則、限擇一組一覽表、111–115 年篩選標準與分發標準。歷年篩選標準是圖片，經文字辨識後逐格校正。</p>
@@ -141,8 +142,9 @@ footer{border-top:1px solid var(--line);padding-block:20px 100px}footer summary{
 <dialog id="dw" aria-labelledby="dwh"><div class="db"><div class="wl"><h2 id="dwh" tabindex="-1" style="outline:0">116學年度個人申請</h2><p class="ld">輸入學測級分，看個人申請第一階段哪些校系有機會過。</p>
 <div class="wg"><section><h3>怎麼用</h3><ol><li><b>輸入級分</b>六科都選好你的學測級分，沒考的科目選「沒考」。有考術科（美術、音樂、體育）或 APCS，也可以一起填。</li><li><b>選有興趣的學群和縣市</b>可以選好幾個，還沒決定就先看全部。</li><li><b>挑六個志願</b>按「加入志願」，會幫你檢查同校限填和面試撞期。</li></ol></section>
 <section><h3>分級怎麼看</h3><div class="rg" id="rg"></div><p class="s" style="margin-top:10px">「幾成」是過去同樣情況的人，通過第一階段的比例。</p></section></div>
-<section class="wn"><h3>開始前請先知道</h3><ul><li>只估第一階段，過了第一階段不代表會錄取。</li><li>結果僅供參考，報名以甄選委員會的簡章和校系分則為準。</li><li>目前用 115 年的成績分布估算，2 月 25 日 116 年成績公布後才會更新。</li><li>你填的級分只存在這台裝置，不會上傳。</li></ul><p class="s" style="margin-top:20px">系統製作：汪陽老師</p></section></div></div><div class="df"><button class="b pri" data-close id="wgo">開始填級分</button></div></dialog>
+<section class="wn"><h3>開始前請先知道</h3><ul><li>只估第一階段，過了第一階段不代表會錄取。</li><li>結果僅供參考，報名以甄選委員會的簡章和校系分則為準。</li><li>目前用 115 年的成績分布估算，2 月 25 日 116 年成績公布後才會更新。</li><li>你填的級分只存在這台裝置，不會上傳。</li><li>用學校或別人的電腦時，離開前請按「清除全部資料」。</li></ul><p class="s" style="margin-top:20px">系統製作：汪陽老師</p></section></div></div><div class="df"><button class="b" data-open="dx" data-used hidden>清除全部資料</button><button class="b pri" data-close id="wgo">開始填級分</button></div></dialog>
 <dialog id="dc" aria-labelledby="dch"><div class="dh"><h2 id="dch">複製前請先看</h2><button class="x" data-close aria-label="關閉"></button></div><div class="db"><p>這份清單是<b>預測結果，僅供參考</b>，不是甄選委員會或大學的正式結果。</p><ul class="cn"><li>預測是依往年資料推算，只估第一階段，過了第一階段也不代表會錄取。</li><li>實際門檻每年會變動，可能差 1 到 2 級分，標「安全」的也不保證一定會過。</li><li>報名前請以甄選委員會公告的校系分則為準，並和導師、輔導老師討論。</li></ul><p class="s">複製的清單最後也會附上這段提醒。</p></div><div class="df"><button class="b" data-close>取消</button><button class="b pri" data-copyok>我了解，複製清單</button></div></dialog>
+<dialog id="dx" aria-labelledby="dxh"><div class="dh"><h2 id="dxh">清除全部資料？</h2><button class="x" data-close aria-label="關閉"></button></div><div class="db"><p>會清掉這台裝置上的級分、術科和 APCS 成績、六個志願，以及選過的學群和縣市。</p><p><b>清除後不能復原。</b></p></div><div class="df"><button class="b" data-close>取消</button><button class="b pri" data-wipe>全部清除</button></div></dialog>
 <div id="toast" role="status" hidden></div>
 <script>
 {
@@ -164,10 +166,20 @@ const PL={sure:['穩一點',{safe:3,mid:1,even:2}],bal:['平衡',{safe:2,mid:2,e
 const have=t=>st.p.filter(i=>by[i]&&by[i].j.t===t).length;
 const DEF={plan:'bal',g:Array(6).fill(null),no:[0,0,0,0,0,0],l:'',v:'rec',gd:0,a:[],m:[],c:[],p:[],mine:0,sp:0,sv:null,ap:0,ar:null,aw:null,ka:0,va:[null,null,null,null,null],na:[0,0,0,1,1],km:0,mi:'',vm:[null,null,null,null,null],nm:[0,0,0,0,0],f:{}};
 let st=structuredClone(DEF),D=[],S={},M={},N=20,by={},undo=null,tm,tt;
-const norm=h=>{st={...structuredClone(DEF),...h};if(!['rec','safe','mid','even','hard','rush'].includes(st.v))st.v='rec';if(!PL[st.plan])st.plan='bal';if(st.f.sort==='near')st.f.sort='';if(st.f.reg){st.c=RC[st.f.reg]||[];delete st.f.reg}if(!st.mine)st.g=[...DEF.g],st.no=[...DEF.no];delete st.x} // 沒動過級分的，不留舊版的範例數字
+// 讀回存檔時只收格式正確的內容，其他一律用預設值
+const norm=h=>{const o=h&&typeof h==='object'?h:{},f=o.f&&typeof o.f==='object'?o.f:{},L=x=>Array.isArray(x)?x:[],B=x=>x?1:0,
+  num=(x,a,b)=>typeof x==='number'&&x>=a&&x<=b?x:null,int=(x,a,b)=>Number.isInteger(x)?num(x,a,b):null,one=(x,A,d='')=>A.includes(x)?x:d,uniq=(x,ok)=>[...new Set(L(x).filter(ok))],
+  five=(x,d,fn)=>d.map((v,i)=>Array.isArray(x)?fn(x[i]):v),city=Object.values(RC).flat(),n=structuredClone(DEF);
+  for(const k of['gd','mine','sp','ap','ka','km'])n[k]=B(o[k]);
+  if(n.mine){n.g=five(o.g,DEF.g,x=>int(x,0,15));n.no=five(o.no,DEF.no,B)} // 沒動過級分的，不留舊版的範例數字
+  n.plan=one(o.plan,Object.keys(PL),'bal');n.v=one(o.v,['rec','safe','mid','even','hard','rush'],'rec');n.l=one(o.l,['A','B','C','F']);n.mi=one(o.mi,MG.flatMap(g=>g[1]));
+  n.sv=num(o.sv,0,100);n.ar=int(o.ar,1,5);n.aw=int(o.aw,1,5);
+  for(const k of['va','vm'])n[k]=five(o[k],DEF[k],x=>num(x,0,100));for(const k of['na','nm'])n[k]=five(o[k],DEF[k],B);
+  n.a=uniq(o.a,x=>GR.includes(x));n.m=uniq(o.m,Number.isInteger);n.c=uniq(Object.hasOwn(RC,f.reg)?RC[f.reg]:o.c,x=>city.includes(x));n.p=uniq(o.p,x=>typeof x==='string'&&/^\d{6}$/.test(x)).slice(0,6);
+  n.f={q:typeof f.q==='string'?f.q.slice(0,100):'',pub:one(f.pub,['1','0']),pct:one(f.pct,['hi','lo']),sort:one(f.sort,['diff','safe','quota']),oth:one(f.oth,['low','fail','na','only']),lim:one(f.lim,['all'])};st=n};
 const left=()=>SUB.filter((_,i)=>!st.no[i]&&st.g[i]==null);
-try{norm(JSON.parse(localStorage.getItem('apply116v1')||'{}'))}catch(e){}
-const keep=()=>{try{localStorage.setItem('apply116v1',JSON.stringify(st))}catch(e){}};
+const used=()=>!!(st.mine||st.sp||st.ap||st.ka||st.km||st.p.length||st.a.length||st.c.length||st.f.q),useb=()=>A('[data-used]').forEach(b=>b.hidden=!used());
+const keep=()=>{useb();try{localStorage.setItem('apply116v1',JSON.stringify(st))}catch(e){}};
 const sc=i=>st.no[i]?null:st.g[i],SC=e=>S[e.i.slice(0,3)],CT=e=>SC(e).x?.[e.i]||SC(e).c,sum=k=>k.reduce((a,x)=>a+(sc(x)??0),0),nm=k=>k.length===1?SUB[k[0]]:k.map(x=>SH[x]).join('');
 
 function judge(e){const c=e.c,why=[],pass=i=>sc(i)!=null&&sc(i)>=STD[i][c[i]-1],say=i=>sc(i)==null?`${SUB[i]}沒考`:`${SUB[i]}要${LV[c[i]]}（${STD[i][c[i]-1]} 級分），你 ${sc(i)}`;
@@ -217,6 +229,7 @@ const MS={鋼琴:[77,81,84,86,87],聲樂:[85,86,88,91,92],擊樂:[82,84,86,88,89
 const KS=(t,i)=>t==='m'&&i===0?MS[st.mi]||(MG.find(g=>g[1].includes(st.mi))||[])[2]||null:SS[t][i],KV=(t,i)=>st['v'+t][i]??KS(t,i)?.[2]??0,KN=(t,I)=>I.map(i=>t==='m'&&i===0?'主修'+st.mi:SN[t][i]).join('＋'),r2=x=>Math.round(x*100)/100;
 const KC={a:[.493,1.389],m:[.404,2.86]},KP=(t,d)=>1/(1+Math.exp(-(KC[t][0]+KC[t][1]*d/5))); // 術科機率曲線：每科平均離門檻 d 分
 const KH=(K,[I,h])=>K.p&&I[0]===0&&h==null?K.p[st.mi]??null:h;let tk; // tk：術科輸入自己的計時，不和搜尋互相取消
+try{norm(JSON.parse(localStorage.getItem('apply116v1')||'{}'))}catch(e){}
 const ch=p=>p>=.95?'9 成以上':p<.05?'不到 1 成':`約 ${Math.round(p*10)} 成`;
 const diff=w=>{const x=r2(w.me-w.need),u=w.u||' 級分';return x>0?`多 <b>${x}</b>${u}`:x<0?`差 <b>${-x}</b>${u}`:'<b>剛好</b>到門檻'};
 const full=k=>k.map(x=>SUB[x]).join('＋')+(k.length>1?' 合計':'');
@@ -337,6 +350,7 @@ document.addEventListener('click',e=>{if(e.target.tagName==='DIALOG')return e.ta
   else if(b.id==='fclr'){st.f={q:st.f.q};fill();again()}
   else if('clear'in d){st.f={q:st.f.q};st.a=[];st.m=[];st.c=[];fill();groups();again()}
   else if(b.id==='more'){N+=20;list()}
+  else if('wipe'in d){clearTimeout(tm);clearTimeout(tk);undo=null;st=structuredClone(DEF);xo.clear();N=20;sheet();extra();fill();groups();run();setMy('');try{localStorage.removeItem('apply116v1')}catch(e){}$('wgo').textContent='開始填級分';b.closest('dialog').close();toast('已清除全部資料');scrollTo({top:0})}
   else if('copy'in d)openD($('dc'))
   else if('copyok'in d){b.closest('dialog').close();const T='116學年度個人申請　我的六個志願（預測結果，僅供參考）\n\n'+st.p.map((i,n)=>{const e=by[i];return`${n+1}. ${SC(e).f} ${e.n}（${i}）${e.j.t==='wait'?'':TN[e.j.t]+'，'}${days(e)}`}).join('\n')+'\n\n以上是依往年資料推算的第一階段預測，僅供參考，不代表一定會過或會錄取。報名前請以甄選委員會校系分則為準。';navigator.clipboard.writeText(T).then(()=>toast('已複製六志願清單'),()=>toast('這個瀏覽器不能複製，請改用截圖'))}});
 $('ctg').insertAdjacentHTML('beforeend',I.dn);A('.dh .x').forEach(x=>x.innerHTML=I.x);
@@ -347,7 +361,7 @@ const setMy=t=>{if(t)RT.dataset.my=t;else delete RT.dataset.my;try{t?localStorag
 MQ.addEventListener('change',icon);new MutationObserver(icon).observe(RT,{attributes:true,attributeFilter:['data-theme']});icon();
 // 首頁：每次打開都先出現，之後按「回首頁」也能看
 $('rg').innerHTML=Object.entries(RG).map(([t,[l,a,b]])=>`<span class="tag t-${t}">${TN[t]}</span><span class="tr t-${t}" aria-hidden="true"><i style="left:${a*10}%;width:${(b-a)*10}%"></i></span><span>${l}</span>`).join('');
-const home=first=>{$('wgo').textContent=left().length===6?'開始填級分':left().length?'繼續填級分':'繼續看我的結果';first?$('dw').showModal():openD($('dw'));$('dw').querySelector('.db').scrollTop=0;$('dwh').focus({preventScroll:true})};
+const home=first=>{useb();$('wgo').textContent=left().length===6?'開始填級分':left().length?'繼續填級分':'繼續看我的結果';first?$('dw').showModal():openD($('dw'));$('dw').querySelector('.db').scrollTop=0;$('dwh').focus({preventScroll:true})};
 home(1);
 const boot=h=>{if(h&&h.g)norm(h);sheet();extra();fill();load()};
 const load=()=>{$('head').textContent='正在讀取校系資料';$('exp').textContent='';$('list').innerHTML='';document.querySelector('.find').hidden=true;Promise.all(['data.json','schools.json','majors.json'].map(u=>window.DATA?window.DATA[u]:fetch(u).then(r=>{if(!r.ok)throw 0;return r.json()}))).then(([d,s,m])=>{D=d;S=s;M=m;D.forEach(e=>by[e.i]=e);groups();run()}).catch(()=>{$('head').textContent='校系資料沒有讀到';$('exp').textContent='請檢查網路，再試一次。你填的級分還在。';$('list').innerHTML='<li><button class="b" data-retry>再試一次</button></li>'})};
