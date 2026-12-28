@@ -12,37 +12,41 @@
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}::selection{background:var(--hi);color:var(--on)}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;font-variant-numeric:tabular-nums;overflow-x:clip}
 h1,h2,h3,p,ul,dl,dd{margin:0;padding:0}h1{font-size:22px;font-weight:700;line-height:1.3}h2{font-size:20px;font-weight:700;line-height:1.35;text-wrap:balance}h3{font-size:17px;font-weight:700;line-height:1.4}
-button,select,input{font:inherit;color:inherit}button{cursor:pointer}a{color:inherit;text-underline-offset:3px}
+button,select,input{font:inherit;color:inherit}button{cursor:pointer}button,a,summary,select,label{-webkit-tap-highlight-color:transparent}button:active,summary:active,.lks a:active{opacity:.65}html:has(dialog[open]){overflow:hidden}button,a,summary,select{touch-action:manipulation}.skip{position:absolute;left:16px;top:-60px;z-index:5;background:var(--ink);color:var(--on);padding:11px 16px;border-radius:4px}.skip:focus{top:8px}a{color:inherit;text-underline-offset:3px}
 .in{max-width:1140px;margin:auto;padding-inline:16px}.s{font-size:14px;color:var(--soft)}
 .b{min-height:44px;padding:8px 16px;border:1px solid var(--line);border-radius:4px;background:var(--card);font-weight:500}.b:hover{border-color:var(--ink)}.b.pri{background:var(--ink);border-color:var(--ink);color:var(--on)}.b.has{border-color:var(--ink);font-weight:700}
 :focus-visible{outline:2px solid var(--hi);outline-offset:2px}
 .t-safe{--c:var(--safe)}.t-mid{--c:var(--mid)}.t-even{--c:var(--even)}.t-hard{--c:var(--hard)}.t-rush{--c:var(--rush)}.t-wait,.t-low,.t-only,.t-na,.t-fail{--c:var(--soft)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style></head><body>
+<a class="skip" href="#res">跳到校系清單</a>
 <style>
-header{padding-top:12px}.eg{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:44px}.eg .lk{font-size:14px;margin-left:auto;flex:none}.hd{display:flex;align-items:center;justify-content:space-between;gap:8px}.tl{display:flex;gap:14px;flex:none}.tl button{border:0;background:none;min-height:44px;padding:0;font-size:14px;display:inline-flex;align-items:center;gap:5px;white-space:nowrap}.tl button:hover{text-decoration:underline;text-underline-offset:4px}.tl svg{width:17px}.sc{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;margin-top:2px}
+header{padding-top:12px}.eg{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:44px}.eg .lk{font-size:14px;margin-left:auto;flex:none}.hd{display:flex;align-items:center;justify-content:space-between;gap:8px}.tl{display:flex;gap:14px;flex:none}.tl button{min-width:44px;justify-content:center;border:0;background:none;min-height:44px;padding:0;font-size:14px;display:inline-flex;align-items:center;gap:5px;white-space:nowrap}.tl button:hover{text-decoration:underline;text-underline-offset:4px}.tl svg{width:17px}.sc{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;margin-top:2px}
 .sc label{background:var(--card);border:1px solid var(--line);border-radius:4px;padding:6px 10px 4px;position:relative;font-size:14px;color:var(--soft);display:block}.sc label:focus-within{outline:2px solid var(--hi);outline-offset:1px}
 .sc select{appearance:none;display:block;width:100%;border:0;background:none;font-size:26px;font-weight:700;line-height:1.3;padding:0;min-height:38px;color:var(--ink);outline:0;cursor:pointer}.sc select option{font-size:16px;background:var(--card)}
-.sc svg{position:absolute;right:9px;bottom:17px;width:12px;pointer-events:none}.sc select.no{font-size:18px;color:var(--soft)}
-@media(max-width:700px){.sc{grid-template-columns:repeat(3,minmax(0,1fr))}.sc label:last-child{grid-column:1/-1;display:flex;align-items:center;gap:10px;padding-block:3px}.sc label:last-child select{font-size:16px;width:auto;flex:1}.sc label:last-child svg{bottom:19px}}
+.sc svg{position:absolute;right:9px;bottom:17px;width:12px;pointer-events:none}.sc select.no{font-size:18px;color:var(--soft)}.sc label>select{position:relative;width:calc(100% + 20px);margin:-29px -10px -4px;padding:29px 10px 4px;min-height:71px}
+@media(max-width:700px){.sc{grid-template-columns:repeat(3,minmax(0,1fr))}.sc label:last-child{grid-column:1/-1;display:flex;align-items:center;gap:10px;padding-block:3px}.sc label:last-child{min-height:46px}.sc label:last-child>select{position:absolute;inset:0;margin:0;width:100%;height:100%;min-height:0;padding:0 10px 0 52px;font-size:16px}.sc label:last-child svg{bottom:19px}}
 </style>
 <header class="in"><div class="hd"><h1>我的學測級分</h1><div class="tl"><button id="how">回首頁</button><button id="thm"></button></div></div><div class="eg"><p class="s" id="eg" aria-live="polite"></p><button class="lk" id="sclr" hidden>清空級分</button></div><div class="sc" id="sc"></div></header>
 <style>
 .int{margin-top:26px}.gi{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px;margin-top:12px}
 .c{min-height:44px;padding:6px 13px;border:1px solid var(--line);border-radius:4px;background:var(--card);font-size:15px}.c:hover{border-color:var(--ink)}.c[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--on);font-weight:700}.gi .c{padding-inline:4px}
-.int h2+.s+.rs{margin-top:12px}.rs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:8px 24px}.rs>div{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.rs .c{padding-inline:2px}.rs .r{background:none;border-color:transparent;text-decoration:underline;text-underline-offset:4px}.rs .r:hover{border-color:var(--ink)}.rs .r[aria-pressed=true]{background:var(--ink);text-decoration:none}
+.cty{margin-top:24px}.cty .rs{margin-top:12px}#ctg{display:none}
+@media(max-width:700px){.cty{margin-top:16px}.cty h2,.cty:not(.open)>.s,.cty:not(.open)>.rs{display:none}#ctg{display:flex;align-items:center;gap:10px;width:100%;min-height:52px;padding:6px 14px;border:1px solid var(--line);border-radius:4px;background:var(--card);text-align:left}#ctg span{font-weight:700;flex:none}#ctg b{flex:1;font-weight:500;font-size:15px;color:var(--soft)}#ctg.has{border-color:var(--ink)}#ctg.has b{color:var(--ink);font-weight:700}#ctg svg{width:12px;flex:none;transition:transform .15s}.cty.open #ctg svg{transform:rotate(180deg)}.cty>.s{margin-top:8px}}
+.rs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:8px 24px}.rs>div{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.rs .c{padding-inline:2px}.rs .r{background:none;border-color:transparent;text-decoration:underline;text-underline-offset:4px}.rs .r:hover{border-color:var(--ink)}.rs .r[aria-pressed=true]{background:var(--ink);text-decoration:none}
 .ia{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;margin-top:12px}.ia .pri{min-height:50px;padding-inline:22px}.lk{border:0;background:none;padding:0;min-height:44px;text-decoration:underline;text-underline-offset:4px;font-size:15px}
 .idone{display:flex;gap:14px;align-items:center;justify-content:space-between;background:var(--card);border:1px solid var(--line);border-radius:4px;padding:8px 8px 8px 14px}.idone b{font-weight:700}
 @media(max-width:560px){.ia .pri{width:100%}.oth.oth{font-size:14px;gap:0 9px}.oth.oth button{font-size:14px}}
 #res{scroll-margin-top:12px}
 </style>
 <section class="in int" aria-labelledby="ih"><div id="iopen"><h2 id="ih">有興趣的學群</h2><p class="s">可以選好幾個，還沒決定就直接往下看。</p><div class="gi" id="gi"></div>
-<h2 style="margin-top:24px">想讀的縣市</h2><p class="s">可以只選離家近的。不選就是全部都看。</p><div class="rs" id="rs"></div>
+<div class="cty" id="cty"><h2>想讀的縣市</h2><button id="ctg" aria-expanded="false" aria-controls="rs"><span>想讀的縣市</span><b id="cts"></b></button><p class="s">可以只選離家近的。不選就是全部都看。</p><div class="rs" id="rs"></div></div>
 <div class="ia"><button class="b pri" id="igo">看有機會的校系</button><button class="lk" id="imaj" data-open="dg" hidden>再細選學類</button><button class="lk" id="idk" data-open="dg">不知道想讀什麼？</button></div></div>
 <div class="idone" id="idone" hidden><p id="isum"></p><button class="b" id="iedit">修改</button></div></section>
 <style>
 .grid{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:36px;margin-top:26px;padding-bottom:60px}
 .seg{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));margin-top:12px;border:1px solid var(--line);border-radius:4px;background:var(--card);overflow:hidden}
+@media(min-height:500px){.seg{position:sticky;top:0;z-index:2}#list :is(a,button,summary){scroll-margin-top:76px}}
 .seg button{border:0;background:none;min-height:62px;padding:6px 4px;border-left:1px solid var(--line);font-size:15px;color:var(--c,var(--ink));font-weight:500;line-height:1.35}.seg button:first-child{border:0}.seg b{display:block;font-size:20px}.seg button[aria-pressed=true]{background:var(--c,var(--ink));color:var(--on)}.seg button:focus-visible{outline-offset:-3px}
 .oth{margin-top:8px;font-size:15px;color:var(--soft);display:flex;flex-wrap:wrap;gap:0 12px;align-items:center}.oth button{border:0;background:none;padding:0;min-height:44px;font-size:15px;color:var(--ink);text-decoration:underline;text-underline-offset:4px}.oth b{font-weight:700}
 .find{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.find input{flex:1 1 180px;min-height:46px;border:1px solid var(--line);border-radius:4px;background:var(--card);padding:8px 14px}.find input::placeholder{color:var(--soft);opacity:1}
@@ -52,17 +56,17 @@ header{padding-top:12px}.eg{display:flex;justify-content:space-between;align-ite
 .d .top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px}.d .sch{font-size:15px;color:var(--soft)}
 .gap{text-align:right;color:var(--c);line-height:1.2;white-space:nowrap}.gap b{font-size:24px}.gap span{display:block;width:max-content;margin:0 0 5px auto;font-size:14px;font-weight:700}.gap span,.tag{background:var(--c);color:var(--on);border-radius:3px;padding:3px 8px}
 .gh{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 10px;padding-top:20px}.gh:first-child{padding-top:4px}.gh h3{font-size:20px;color:var(--c)}.gh .s{flex:1}.gm .b{width:100%;color:var(--c);border-color:var(--c)}
-.why{margin-top:8px;font-size:15px}.why+.why{margin-top:0}.tip{margin-top:2px}.why b{font-weight:700}.bad{color:var(--hi);font-weight:500}.lks{display:flex;flex-wrap:wrap;gap:0 16px;font-size:14px}.lks a{min-height:40px;display:inline-flex;align-items:center;color:var(--soft)}.lks a:hover{color:var(--ink)}
-.meta{margin-top:8px}.act{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:6px}.act .b{padding-block:6px;margin-bottom:8px}
+.why{margin-top:8px;font-size:15px}.why+.why{margin-top:0}.tip{margin-top:2px}.why b{font-weight:700}.bad{color:var(--hi);font-weight:500}.lks{display:flex;flex-wrap:wrap;gap:0 16px;font-size:14px}.lks a{min-height:44px;display:inline-flex;align-items:center;color:var(--soft)}.lks a:hover{color:var(--ink)}
+.meta{margin-top:8px}.act{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-top:6px}.act .b{padding-block:6px;margin-bottom:8px}
 .d details{flex:1}.d summary{min-height:44px;display:flex;align-items:center;gap:6px;cursor:pointer;font-size:15px;list-style:none;width:max-content;max-width:100%}.d summary::-webkit-details-marker{display:none}.d summary svg{width:11px;transition:transform .15s}.d details[open] summary svg{transform:rotate(180deg)}
 .more{border-top:1px solid var(--line);margin-top:2px;padding:12px 0 14px;font-size:15px}.more h4{font-size:15px;margin:14px 0 4px}.more h4:first-child{margin-top:0}
 .more table{border-collapse:collapse;width:100%}.more th{font-weight:400;font-size:14px;color:var(--soft);text-align:right;padding:2px 0}.more td{text-align:right;padding:5px 0;border-top:1px solid var(--line)}.more tr>:first-child{text-align:left}
 .more dl{display:grid;grid-template-columns:5.6em minmax(0,1fr);gap:4px 10px}.more dt{color:var(--soft)}
-.d.op .act{flex-wrap:wrap;justify-content:flex-end}.d.op details{flex-basis:100%;order:2}
+.d.op .act{display:block;position:relative}.d.op .act>.b{position:absolute;right:0;top:0}
 #more{width:100%;margin-top:12px}.empty{background:var(--card);border:1px solid var(--line);border-radius:4px;padding:22px 18px}.empty .b{margin-top:12px}
 </style>
-<main class="in grid"><section id="res" aria-label="找校系">
-<h2 id="head">正在讀取校系資料</h2><p class="s" id="exp" aria-live="polite"></p>
+<main class="in grid"><section id="res" tabindex="-1" style="outline:0" aria-label="找校系">
+<h2 id="head" aria-live="polite" aria-atomic="true">正在讀取校系資料</h2><p class="s" id="exp"></p>
 <div class="seg" id="seg" role="group" aria-label="依機會大小看"></div><p class="oth" id="oth2"></p>
 <div class="find"><input id="q" type="search" placeholder="查學校或系，例如 政大 法律" aria-label="查學校或系"><button class="b" id="bf" data-open="df">篩選</button></div>
 <div class="on" id="on"></div><ul id="list"></ul><button class="b" id="more" hidden>再看 20 個</button></section>
@@ -72,11 +76,11 @@ aside{align-self:start;position:sticky;top:14px;background:var(--card);border:1p
 .is{list-style:none;display:grid;gap:8px;margin:10px 0 12px}.is li{display:grid;grid-template-columns:18px minmax(0,1fr);gap:8px;font-size:15px;line-height:1.5}.is svg{width:18px;margin-top:3px}.is .r{color:var(--hi);font-weight:500}
 .pkb h3{margin:16px 0 6px}.plan{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.plan .c{padding-inline:4px}.qt{margin:8px 0 12px}.qt button{width:100%;min-height:44px;border:0;border-bottom:1px solid var(--line);background:none;display:grid;grid-template-columns:3.6em minmax(0,1fr) auto 4.2em;gap:8px;align-items:center;text-align:left;font-size:15px;padding:0}.qt b{color:var(--c)}.bx{display:flex;gap:4px}.bx i{width:16px;height:16px;border:1.5px solid var(--c);border-radius:3px}.bx i.f{background:var(--c)}.bx i.ov{opacity:.45}.qa{text-align:right;font-size:14px;text-decoration:underline;text-underline-offset:3px}.day{display:grid;grid-template-columns:6.4em minmax(0,1fr);gap:4px 10px;font-size:15px}.day dt{font-weight:700}.pkb .b{width:100%;margin-top:10px}
 #fab{display:none}
-@media(max-width:940px){.grid{grid-template-columns:minmax(0,1fr);padding-bottom:100px}aside{display:none}#fab{display:flex;position:fixed;inset:auto 0 0 0;z-index:3;width:100%;min-height:64px;align-items:center;gap:12px;border:0;border-top:1px solid var(--line);background:var(--ink);color:var(--on);padding:8px 16px;font-weight:700;text-align:left}#fab .sl{display:flex;gap:4px}#fab .sl i{width:14px;height:20px;border:1.5px solid var(--on);border-radius:2px;opacity:.55}#fab .sl i.f{background:var(--on);opacity:1}#fab .go{margin-left:auto;font-weight:500}}
-dialog{border:0;padding:0;background:var(--bg);color:var(--ink);width:min(620px,100%);max-width:100%;max-height:88vh;border-radius:6px;overflow:hidden}dialog[open]{display:flex;flex-direction:column}dialog::backdrop{background:#1d1c1a99}
-@media(max-width:940px){dialog{margin:auto 0 0;width:100%;border-radius:10px 10px 0 0}}
+@media(max-width:940px){.grid{grid-template-columns:minmax(0,1fr);padding-bottom:100px}aside{display:none}#fab{display:flex;position:fixed;inset:auto 0 0 0;z-index:3;width:100%;min-height:64px;align-items:center;gap:12px;border:0;border-top:1px solid var(--line);background:var(--ink);color:var(--on);padding:8px 16px;font-weight:700;text-align:left}#fab .sl{display:flex;gap:4px}#fab .sl i{width:14px;height:20px;border:1.5px solid var(--on);border-radius:2px;opacity:.55}#fab .sl i.f{background:var(--on);opacity:1}#fab .go{margin-left:auto;font-weight:500;flex:none}#fab .sl{flex:none}}
+dialog{border:0;padding:0;background:var(--bg);color:var(--ink);width:min(620px,100%);max-width:100%;max-height:88vh;max-height:88dvh;border-radius:6px;overflow:hidden}dialog[open]{display:flex;flex-direction:column}dialog::backdrop{background:#1d1c1a99}
+@media(max-width:940px){html{scroll-padding-bottom:76px}#dg,#df,#dp{animation:up .2s cubic-bezier(.2,.8,.2,1)}@keyframes up{from{transform:translateY(40px);opacity:0}}dialog{margin:auto 0 0;width:100%;border-radius:10px 10px 0 0}}
 .dh{display:flex;justify-content:space-between;align-items:center;padding:10px 16px;border-bottom:1px solid var(--line)}.dh .x{border:0;background:none;width:44px;height:44px;display:grid;place-items:center}.dh svg{width:16px}
-.db{padding:16px;overflow:auto;flex:1}.df{padding:10px 16px;border-top:1px solid var(--line);display:flex;gap:8px}.df .pri{flex:1}
+.db{padding:16px;overflow:auto;overscroll-behavior:contain;flex:1}.df{padding:10px 16px;border-top:1px solid var(--line);display:flex;gap:8px}.df .pri{flex:1}
 .ch{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 18px}
 .db details summary{min-height:44px;cursor:pointer;font-weight:500;display:flex;align-items:center;text-decoration:underline;text-underline-offset:4px}.fd{display:grid;gap:14px}.fd label{font-size:14px;color:var(--soft)}.fd select{display:block;width:100%;min-height:46px;border:1px solid var(--line);border-radius:4px;background:var(--card);color:var(--ink);padding:8px 10px;margin-top:4px;font-size:16px}
 #dw{width:100%;height:100%;max-height:none;margin:0;border-radius:0}#dw .db{padding:0}.wl{max-width:920px;margin:auto;padding:clamp(24px,6vh,64px) 20px 28px}.wl h2{font-size:clamp(30px,6vw,44px);line-height:1.15}.wl .ld{font-size:18px;margin-top:10px;max-width:30em}
@@ -201,12 +205,13 @@ function look(){$('imaj').hidden=!st.a.length;$('idk').hidden=!!st.a.length;$('i
   $('isum').innerHTML='<span class="s">有興趣的學群</span><br><b>'+(st.a.map(a=>{const m=st.m.filter(m=>M[m][1].includes(GI(a)));return a+(m.length?`（${m.map(x=>M[x][0]).join('、')}）`:'')}).join('、')||'還沒決定，先看全部')+'</b><br><span class="s">想讀的縣市</span><br><b>'+(st.c.length?cname():'全部縣市')+'</b>'}
 // 整區都選時只寫分區名稱
 const cname=()=>Object.entries(RC).flatMap(([r,L])=>L.every(c=>st.c.includes(c))?(L.length>1?[r]:L):L.filter(c=>st.c.includes(c))).join('、');
-const press=()=>{A('[data-ct]').forEach(b=>b.setAttribute('aria-pressed',st.c.includes(b.dataset.ct)));A('[data-rg]').forEach(b=>b.setAttribute('aria-pressed',RC[b.dataset.rg].every(c=>st.c.includes(c))))}
-function list(){const lf=left();if(lf.length)return wait(lf);$('on').hidden=false;document.querySelector('.find').hidden=false;
+const press=()=>{$('cts').textContent=st.c.length?cname():'全部，點這裡選';$('ctg').classList.toggle('has',!!st.c.length);A('[data-ct]').forEach(b=>b.setAttribute('aria-pressed',st.c.includes(b.dataset.ct)));A('[data-rg]').forEach(b=>b.setAttribute('aria-pressed',RC[b.dataset.rg].every(c=>st.c.includes(c))))}
+function list(){if(!D.length)return; // 資料還沒讀到，留著讀取或重試的訊息
+  const lf=left();if(lf.length)return wait(lf);$('on').hidden=false;document.querySelector('.find').hidden=false;
   const P=pool(),n={},R=['safe','mid','even','hard','rush'],q=words().length,oth=st.f.oth;P.forEach(e=>n[e.j.t]=(n[e.j.t]||0)+1);const rec=R.reduce((a,t)=>a+(n[t]||0),0);
   // 查系名時不分級，全部列出，讓學生直接看到想念的系
   const all=q,L=P.filter(e=>all||(oth?e.j.t===oth:st.v==='rec'?R.includes(e.j.t):e.j.t===st.v)),k={diff:e=>e.df??9,safe:e=>-e.j.z,quota:e=>-e.q}[st.f.sort||'diff'];const lt=e=>['fail','na'].includes(e.j.t)?2:e.j.t==='low'?1:0;L.sort((a,b)=>lt(a)-lt(b)||k(a)-k(b)||(a.i<b.i?-1:1)); // 搜尋時先列過得了的
-  $('head').textContent=all?`找到 ${L.length} 個校系`:oth?`${TN[oth]}的有 ${L.length} 個校系`:`${st.a.length&&st.c.length?'你選的學群和縣市裡，':st.a.length?'有興趣的學群裡，':st.c.length?'你選的縣市裡，':''}有機會的校系有 ${rec.toLocaleString()} 個`;
+  $('head').innerHTML=all?`找到 ${L.length} 個校系`:oth?`${TN[oth]}的有 ${L.length} 個校系`:`<span style="display:inline-block">${st.a.length&&st.c.length?'你選的學群和縣市裡，':st.a.length?'有興趣的學群裡，':st.c.length?'你選的縣市裡，':''}</span><span style="display:inline-block">有機會的校系有 ${rec.toLocaleString()} 個</span>`;
   $('exp').textContent=all?'查詢時不分學群、縣市和機會大小，全部列出。':EXP[oth||st.v];
   $('seg').hidden=!!(all||oth);const OT=[['low','機會低'],['fail','檢定沒過'],['na','無法預估'],['only','只看檢定']].filter(([t])=>n[t]);$('oth2').hidden=!!(all||oth)||!OT.length;$('oth2').innerHTML='<span>另外</span>'+OT.map(([t,l])=>`<button data-oth="${t}">${l} <b>${n[t]}</b></button>`).join('');$('seg').innerHTML=[['rec','全部',rec],...R.map(t=>[t,TN[t],n[t]||0])].map(([t,a,c])=>`<button class="t-${t}" data-v="${t}" aria-pressed="${st.v===t}"><b>${c.toLocaleString()}</b>${a}</button>`).join('');
   // 「全部」依分級分組，從安全列到衝刺，每組先列幾個
@@ -240,6 +245,9 @@ function groups(){$('rs').innerHTML=Object.entries(RC).map(([r,L])=>`<div role="
 function majors(){st.m=st.m.filter(m=>M[m]&&M[m][1].some(g=>st.a.some(a=>GI(a)===g)));$('ms').innerHTML=st.a.map(a=>{const L=Object.keys(M).filter(m=>M[m][1].includes(GI(a)));return L.length?`<h3>${a}裡特別想看</h3><div class="ch">${L.map(m=>`<button class="c" data-m="${m}" aria-pressed="${st.m.includes(+m)}">${M[m][0]}</button>`).join('')}</div>`:''}).join('')}
 const FS=['q','pub','pct','sort','lim','oth'],fill=()=>FS.forEach(i=>$(i).value=st.f[i]||$(i).options?.[0].value||'');
 const again=()=>{N=20;list();keep()};
+const openD=d=>{d.showModal();try{history.scrollRestoration='manual';history.pushState({d:1},'');d.dataset.h=1}catch(e){}};
+A('dialog').forEach(d=>d.addEventListener('close',()=>{if(d.dataset.h){delete d.dataset.h;history.back()}}));
+addEventListener('popstate',()=>{const d=document.querySelector('dialog[open]');if(d){delete d.dataset.h;d.close()}});
 function toast(t,label,fn){clearTimeout(tt);undo=fn;const T=$('toast');(document.querySelector('dialog[open]')||document.body).append(T);T.innerHTML=`<span>${esc(t)}</span>${label?`<button data-undo>${label}</button>`:''}`;T.hidden=false;tt=setTimeout(()=>T.hidden=true,6000)}
 const mark=()=>A('#list [data-p]').forEach(b=>{const on=st.p.includes(b.dataset.p);b.classList.toggle('pri',on);b.textContent=on?'已加入':'加入志願';b.setAttribute('aria-pressed',on)});
 const setP=p=>{st.p=p;mark();picks();keep()};
@@ -247,12 +255,13 @@ $('sc').addEventListener('change',e=>{const m=/^g(\d)$/.exec(e.target.id);if(m){
 FS.forEach(i=>$(i).addEventListener('input',()=>{clearTimeout(tm);tm=setTimeout(()=>{st.f[i]=$(i).value;again()},i==='q'?140:0)}));
 document.addEventListener('toggle',e=>{const d=e.target;if(!d.matches?.('.d details'))return;const c=d.closest('.d');c.classList.toggle('op',d.open);if(d.open&&!d.querySelector('.more'))d.insertAdjacentHTML('beforeend',detail(by[c.dataset.i]))},true);
 document.addEventListener('click',e=>{if(e.target.tagName==='DIALOG')return e.target.close();const b=e.target.closest('button');if(!b)return;const d=b.dataset;
-  if(d.open){if(d.open==='dg')$('like').open=b.id==='idk';$(d.open).showModal();$(d.open).querySelector('.db').scrollTop=0;if(b.id==='idk')$('like').scrollIntoView()}
+  if(d.open){if(d.open==='dg')$('like').open=b.id==='idk';openD($(d.open));$(d.open).querySelector('.db').scrollTop=0;if(b.id==='idk')$('like').scrollIntoView()}
+  else if('retry'in d)load()
   else if('fill'in d||b.id==='igo'&&left().length)toFill()
   else if(b.id==='sclr'){const o=[st.g,st.no,st.l],set=(g,n,l)=>{st.g=g;st.no=n;st.l=l;N=20;sheet();run()};set([...DEF.g],[...DEF.no],'');toast('已清空級分','復原',()=>set(...o))}
   else if(b.id==='igo'){st.gd=1;again();$('res').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}else if(b.id==='iedit'){st.gd=0;again();$('igo').focus({preventScroll:true})}else if('close'in d)b.closest('dialog').close();
   else if('undo'in d){$('toast').hidden=true;undo?.()}
-  else if(d.p){const old=[...st.p];if(old.includes(d.p)){setP(old.filter(x=>x!==d.p));toast('已移除'+by[d.p].n,'復原',()=>setP(old))}else if(old.length>=6)toast('六個志願滿了，先移除一個。','看志願',()=>innerWidth<=940?$('dp').showModal():document.querySelector('aside').scrollIntoView({block:'nearest'}));else{setP([...old,d.p]);toast(`已加入，還可以選 ${5-old.length} 個`)}}
+  else if(d.p){const old=[...st.p];if(old.includes(d.p)){setP(old.filter(x=>x!==d.p));toast('已移除'+by[d.p].n,'復原',()=>setP(old))}else if(old.length>=6)toast('六個志願滿了，先移除一個。','看志願',()=>innerWidth<=940?openD($('dp')):document.querySelector('aside').scrollIntoView({block:'nearest'}));else{setP([...old,d.p]);toast(`已加入，還可以選 ${5-old.length} 個`)}}
   else if('empty'in d){const old=[...st.p];setP([]);toast('已清空志願','復原',()=>setP(old))}
   else if(d.plan){st.plan=d.plan;picks();keep()}
   else if(d.go){b.closest('dialog')?.close();st.v=d.go;st.f.q='';st.f.oth='';fill();again();$('res').scrollIntoView()}
@@ -260,7 +269,8 @@ document.addEventListener('click',e=>{if(e.target.tagName==='DIALOG')return e.ta
   else if(d.all){st.v=d.all;again();$('res').scrollIntoView()}
   else if(b.id==='thm'){const t=dark()?'light':'dark';setMy(t===auto()?'':t)}
   else if(b.id==='how')home()
-  else if(d.v){st.v=d.v;again()}
+  else if(d.v){st.v=d.v;again();if($('res').getBoundingClientRect().top<-60)$('res').scrollIntoView()}
+  else if(b.id==='ctg'){b.setAttribute('aria-expanded',$('cty').classList.toggle('open'))}
   else if(d.g){st.a=st.a.includes(d.g)?st.a.filter(x=>x!==d.g):[...st.a,d.g];A('[data-g]').forEach(c=>c.setAttribute('aria-pressed',st.a.includes(c.dataset.g)));majors();again()}
   else if(d.ct){st.c=st.c.includes(d.ct)?st.c.filter(x=>x!==d.ct):[...st.c,d.ct];press();again()}
   else if(d.rg){const L=RC[d.rg],on=L.every(c=>st.c.includes(c));st.c=st.c.filter(c=>!L.includes(c));if(!on)st.c.push(...L);press();again()}
@@ -271,7 +281,7 @@ document.addEventListener('click',e=>{if(e.target.tagName==='DIALOG')return e.ta
   else if('clear'in d){st.f={q:st.f.q};st.a=[];st.m=[];st.c=[];fill();groups();again()}
   else if(b.id==='more'){N+=20;list()}
   else if('copy'in d){const T=st.p.map((i,n)=>{const e=by[i];return`${n+1}. ${SC(e).f} ${e.n}（${i}）${e.j.t==='wait'?'':TN[e.j.t]+'，'}${days(e)}`}).join('\n');navigator.clipboard.writeText(T).then(()=>toast('已複製六志願清單'),()=>toast('這個瀏覽器不能複製，請改用截圖'))}});
-A('.dh .x').forEach(x=>x.innerHTML=I.x);
+$('ctg').insertAdjacentHTML('beforeend',I.dn);A('.dh .x').forEach(x=>x.innerHTML=I.x);
 // 深淺色：預設跟著裝置；按鈕選的和裝置相同時，就恢復自動
 const RT=document.documentElement,MQ=matchMedia('(prefers-color-scheme:dark)'),auto=()=>RT.dataset.theme||(MQ.matches?'dark':'light'),dark=()=>(RT.dataset.my||auto())==='dark';
 const icon=()=>{const k=dark();$('thm').innerHTML=(k?'<svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="9" r="3.4"/><path d="M9 1.2v1.6M9 15.2v1.6M1.2 9h1.6M15.2 9h1.6M3.5 3.5l1.1 1.1M13.4 13.4l1.1 1.1M14.5 3.5l-1.1 1.1M4.6 13.4l-1.1 1.1"/></svg>淺色':'<svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M15.5 10.8A6.8 6.8 0 0 1 7.2 2.5a6.8 6.8 0 1 0 8.3 8.3z"/></svg>深色');$('thm').setAttribute('aria-label',k?'切換成淺色':'切換成深色')};
@@ -279,9 +289,10 @@ const setMy=t=>{if(t)RT.dataset.my=t;else delete RT.dataset.my;try{t?localStorag
 MQ.addEventListener('change',icon);new MutationObserver(icon).observe(RT,{attributes:true,attributeFilter:['data-theme']});icon();
 // 首頁：每次打開都先出現，之後按「回首頁」也能看
 $('rg').innerHTML=Object.entries(RG).map(([t,[l,a,b]])=>`<span class="tag t-${t}">${TN[t]}</span><span class="tr t-${t}" aria-hidden="true"><i style="left:${a*10}%;width:${(b-a)*10}%"></i></span><span>${l}</span>`).join('');
-const home=()=>{$('wgo').textContent=left().length===6?'開始填級分':left().length?'繼續填級分':'繼續看我的結果';$('dw').showModal();$('dw').querySelector('.db').scrollTop=0;$('dwh').focus({preventScroll:true})};
-home();
-const boot=h=>{if(h&&h.g)norm(h);sheet();fill();Promise.all(['data.json','schools.json','majors.json'].map(u=>window.DATA?window.DATA[u]:fetch(u).then(r=>{if(!r.ok)throw 0;return r.json()}))).then(([d,s,m])=>{D=d;S=s;M=m;D.forEach(e=>by[e.i]=e);groups();run()}).catch(()=>{$('head').textContent='校系資料沒有讀到';$('exp').textContent='請檢查網路，再重新整理這一頁。'})};
+const home=first=>{$('wgo').textContent=left().length===6?'開始填級分':left().length?'繼續填級分':'繼續看我的結果';first?$('dw').showModal():openD($('dw'));$('dw').querySelector('.db').scrollTop=0;$('dwh').focus({preventScroll:true})};
+home(1);
+const boot=h=>{if(h&&h.g)norm(h);sheet();fill();load()};
+const load=()=>{$('head').textContent='正在讀取校系資料';$('exp').textContent='';$('list').innerHTML='';document.querySelector('.find').hidden=true;Promise.all(['data.json','schools.json','majors.json'].map(u=>window.DATA?window.DATA[u]:fetch(u).then(r=>{if(!r.ok)throw 0;return r.json()}))).then(([d,s,m])=>{D=d;S=s;M=m;D.forEach(e=>by[e.i]=e);groups();run()}).catch(()=>{$('head').textContent='校系資料沒有讀到';$('exp').textContent='請檢查網路，再試一次。你填的級分還在。';$('list').innerHTML='<li><button class="b" data-retry>再試一次</button></li>'})};
 window.claude?.hot?.snapshot?.(()=>st);
 window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data);
 }
