@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-Hant"><head><meta charset="utf-8">
 <title>116學年度個人申請</title>
-<meta name="claude:search" content="116 學年度大學個人申請的選填模擬工具。學生選好學測級分，就看到有機會的校系，以及每個系最緊的一關差幾級分，可依學群和縣市篩選，校系依安全到衝刺分組列出，再挑出六個志願，檢查同校限填、面試撞期和後續日期。第一次打開有使用說明，可切換深色或淺色。又稱落點分析、志願選填網頁。米白紙張底、深灰字的簡潔介面。">
+<meta name="claude:search" content="116 學年度大學個人申請的選填模擬工具。學生選好學測級分，就看到有機會的校系，以及每個系最緊的一關差幾級分，可依學群和縣市篩選，校系依安全到衝刺分組列出，再挑出六個志願，檢查同校限填、面試撞期和後續日期。打開先看到首頁和使用說明，可切換深色或淺色。又稱落點分析、志願選填網頁。米白紙張底、深灰字的簡潔介面。">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap">
 <script>try{const t=localStorage.getItem('apply116theme');if(t==='light'||t==='dark')document.documentElement.dataset.my=t}catch(e){}</script>
@@ -26,7 +26,7 @@ header{padding-top:12px}.eg{display:flex;justify-content:space-between;align-ite
 .sc svg{position:absolute;right:9px;bottom:17px;width:12px;pointer-events:none}.sc select.no{font-size:18px;color:var(--soft)}
 @media(max-width:700px){.sc{grid-template-columns:repeat(3,minmax(0,1fr))}.sc label:last-child{grid-column:1/-1;display:flex;align-items:center;gap:10px;padding-block:3px}.sc label:last-child select{font-size:16px;width:auto;flex:1}.sc label:last-child svg{bottom:19px}}
 </style>
-<header class="in"><div class="hd"><h1>我的學測級分</h1><div class="tl"><button id="how">使用說明</button><button id="thm"></button></div></div><div class="eg"><p class="s" id="eg" aria-live="polite"></p><button class="lk" id="sclr" hidden>清空級分</button></div><div class="sc" id="sc"></div></header>
+<header class="in"><div class="hd"><h1>我的學測級分</h1><div class="tl"><button id="how">回首頁</button><button id="thm"></button></div></div><div class="eg"><p class="s" id="eg" aria-live="polite"></p><button class="lk" id="sclr" hidden>清空級分</button></div><div class="sc" id="sc"></div></header>
 <style>
 .int{margin-top:26px}.gi{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px;margin-top:12px}
 .c{min-height:44px;padding:6px 13px;border:1px solid var(--line);border-radius:4px;background:var(--card);font-size:15px}.c:hover{border-color:var(--ink)}.c[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--on);font-weight:700}.gi .c{padding-inline:4px}
@@ -130,7 +130,7 @@ footer{border-top:1px solid var(--line);padding-block:20px 100px}footer summary{
 <dialog id="dw" aria-labelledby="dwh"><div class="db"><div class="wl"><h2 id="dwh" tabindex="-1" style="outline:0">116學年度個人申請</h2><p class="ld">輸入學測級分，看個人申請第一階段哪些校系有機會過。</p>
 <div class="wg"><section><h3>怎麼用</h3><ol><li><b>輸入級分</b>六科都選好你的學測級分，沒考的科目選「沒考」。</li><li><b>選有興趣的學群和縣市</b>可以選好幾個，還沒決定就先看全部。</li><li><b>挑六個志願</b>按「加入志願」，會幫你檢查同校限填和面試撞期。</li></ol></section>
 <section><h3>分級怎麼看</h3><div class="rg" id="rg"></div><p class="s" style="margin-top:10px">「幾成」是過去同樣情況的人，通過第一階段的比例。</p></section></div>
-<section class="wn"><h3>開始前請先知道</h3><ul><li>只估第一階段，過了第一階段不代表會錄取。</li><li>結果僅供參考，報名以甄選委員會的簡章和校系分則為準。</li><li>目前用 115 年的成績分布估算，2 月 25 日 116 年成績公布後才會更新。</li><li>你填的級分只存在這台裝置，不會上傳。</li></ul><p class="s" style="margin-top:20px">系統製作：汪陽老師</p></section></div></div><div class="df"><button class="b pri" data-close id="wgo">開始使用</button></div></dialog>
+<section class="wn"><h3>開始前請先知道</h3><ul><li>只估第一階段，過了第一階段不代表會錄取。</li><li>結果僅供參考，報名以甄選委員會的簡章和校系分則為準。</li><li>目前用 115 年的成績分布估算，2 月 25 日 116 年成績公布後才會更新。</li><li>你填的級分只存在這台裝置，不會上傳。</li></ul><p class="s" style="margin-top:20px">系統製作：汪陽老師</p></section></div></div><div class="df"><button class="b pri" data-close id="wgo">開始填級分</button></div></dialog>
 <div id="toast" role="status" hidden></div>
 <script>
 {
@@ -259,7 +259,7 @@ document.addEventListener('click',e=>{if(e.target.tagName==='DIALOG')return e.ta
   else if(d.oth){st.f.oth=d.oth;fill();again();$('res').scrollIntoView()}
   else if(d.all){st.v=d.all;again();$('res').scrollIntoView()}
   else if(b.id==='thm'){const t=dark()?'light':'dark';setMy(t===auto()?'':t)}
-  else if(b.id==='how')welcome(0)
+  else if(b.id==='how')home()
   else if(d.v){st.v=d.v;again()}
   else if(d.g){st.a=st.a.includes(d.g)?st.a.filter(x=>x!==d.g):[...st.a,d.g];A('[data-g]').forEach(c=>c.setAttribute('aria-pressed',st.a.includes(c.dataset.g)));majors();again()}
   else if(d.ct){st.c=st.c.includes(d.ct)?st.c.filter(x=>x!==d.ct):[...st.c,d.ct];press();again()}
@@ -277,11 +277,10 @@ const RT=document.documentElement,MQ=matchMedia('(prefers-color-scheme:dark)'),a
 const icon=()=>{const k=dark();$('thm').innerHTML=(k?'<svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="9" r="3.4"/><path d="M9 1.2v1.6M9 15.2v1.6M1.2 9h1.6M15.2 9h1.6M3.5 3.5l1.1 1.1M13.4 13.4l1.1 1.1M14.5 3.5l-1.1 1.1M4.6 13.4l-1.1 1.1"/></svg>淺色':'<svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M15.5 10.8A6.8 6.8 0 0 1 7.2 2.5a6.8 6.8 0 1 0 8.3 8.3z"/></svg>深色');$('thm').setAttribute('aria-label',k?'切換成淺色':'切換成深色')};
 const setMy=t=>{if(t)RT.dataset.my=t;else delete RT.dataset.my;try{t?localStorage.setItem('apply116theme',t):localStorage.removeItem('apply116theme')}catch(e){}icon()};
 MQ.addEventListener('change',icon);new MutationObserver(icon).observe(RT,{attributes:true,attributeFilter:['data-theme']});icon();
-// 歡迎頁：第一次打開才出現，之後從「使用說明」看
+// 首頁：每次打開都先出現，之後按「回首頁」也能看
 $('rg').innerHTML=Object.entries(RG).map(([t,[l,a,b]])=>`<span class="tag t-${t}">${TN[t]}</span><span class="tr t-${t}" aria-hidden="true"><i style="left:${a*10}%;width:${(b-a)*10}%"></i></span><span>${l}</span>`).join('');
-const welcome=first=>{$('wgo').textContent=first?'開始使用':'關閉說明';$('dw').showModal();$('dw').querySelector('.db').scrollTop=0;$('dwh').focus({preventScroll:true})};
-$('dw').addEventListener('close',()=>{try{localStorage.setItem('apply116seen','1')}catch(e){}});
-let seen=null;try{seen=localStorage.getItem('apply116seen')}catch(e){}if(!seen)welcome(1);
+const home=()=>{$('wgo').textContent=left().length===6?'開始填級分':left().length?'繼續填級分':'繼續看我的結果';$('dw').showModal();$('dw').querySelector('.db').scrollTop=0;$('dwh').focus({preventScroll:true})};
+home();
 const boot=h=>{if(h&&h.g)norm(h);sheet();fill();Promise.all(['data.json','schools.json','majors.json'].map(u=>window.DATA?window.DATA[u]:fetch(u).then(r=>{if(!r.ok)throw 0;return r.json()}))).then(([d,s,m])=>{D=d;S=s;M=m;D.forEach(e=>by[e.i]=e);groups();run()}).catch(()=>{$('head').textContent='校系資料沒有讀到';$('exp').textContent='請檢查網路，再重新整理這一頁。'})};
 window.claude?.hot?.snapshot?.(()=>st);
 window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data);
