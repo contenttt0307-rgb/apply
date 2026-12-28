@@ -87,6 +87,7 @@ dialog{border:0;padding:0;background:var(--bg);color:var(--ink);width:min(620px,
 .wg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 48px;margin-top:32px}.wl h3{font-size:18px;margin-bottom:10px}.wl ol{margin:0;padding-left:1.4em;display:grid;gap:10px}.wl li b{display:block}
 .rg{display:grid;grid-template-columns:4.4em minmax(0,1fr) 6.6em;gap:9px 12px;align-items:center;font-size:15px}.tag{font-size:14px;font-weight:700;text-align:center}.tr{height:10px;border-radius:2px;background:var(--line);position:relative}.tr i{position:absolute;inset-block:0;border-radius:2px;background:var(--c)}.wn{border-top:1px solid var(--line);margin-top:32px;padding-top:20px}.wn ul{padding-left:1.2em;display:grid;gap:6px;max-width:44em}
 #dw .df{justify-content:center}#dw .df .pri{flex:0 1 320px;min-height:50px}@media(max-width:700px){.wg{grid-template-columns:minmax(0,1fr)}}
+#dc{width:min(480px,100%)}#dc .db p+.cn{margin:10px 0 12px}.cn{padding-left:1.2em;display:grid;gap:6px}#dc .db p b{font-weight:700}
 #toast{position:fixed;left:50%;bottom:84px;transform:translateX(-50%);z-index:9;background:var(--ink);color:var(--on);border-radius:4px;padding:6px 8px 6px 16px;display:flex;gap:10px;align-items:center;width:max-content;max-width:calc(100vw - 32px)}#toast button{border:0;background:none;color:inherit;font-weight:700;min-height:44px;padding:0 10px;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
 footer{border-top:1px solid var(--line);padding-block:20px 100px}footer summary{min-height:44px;cursor:pointer;font-weight:500}footer p{max-width:44em;font-size:15px;margin-bottom:10px}footer h3{font-size:15px;font-weight:600;margin:14px 0 4px}footer .note{color:var(--soft);font-size:14px}footer details+details{margin-top:4px}
 </style>
@@ -135,6 +136,7 @@ footer{border-top:1px solid var(--line);padding-block:20px 100px}footer summary{
 <div class="wg"><section><h3>怎麼用</h3><ol><li><b>輸入級分</b>六科都選好你的學測級分，沒考的科目選「沒考」。</li><li><b>選有興趣的學群和縣市</b>可以選好幾個，還沒決定就先看全部。</li><li><b>挑六個志願</b>按「加入志願」，會幫你檢查同校限填和面試撞期。</li></ol></section>
 <section><h3>分級怎麼看</h3><div class="rg" id="rg"></div><p class="s" style="margin-top:10px">「幾成」是過去同樣情況的人，通過第一階段的比例。</p></section></div>
 <section class="wn"><h3>開始前請先知道</h3><ul><li>只估第一階段，過了第一階段不代表會錄取。</li><li>結果僅供參考，報名以甄選委員會的簡章和校系分則為準。</li><li>目前用 115 年的成績分布估算，2 月 25 日 116 年成績公布後才會更新。</li><li>你填的級分只存在這台裝置，不會上傳。</li></ul><p class="s" style="margin-top:20px">系統製作：汪陽老師</p></section></div></div><div class="df"><button class="b pri" data-close id="wgo">開始填級分</button></div></dialog>
+<dialog id="dc" aria-labelledby="dch"><div class="dh"><h2 id="dch">複製前請先看</h2><button class="x" data-close aria-label="關閉"></button></div><div class="db"><p>這份清單是<b>預測結果，僅供參考</b>，不是甄選委員會或大學的正式結果。</p><ul class="cn"><li>預測是依往年資料推算，只估第一階段，過了第一階段也不代表會錄取。</li><li>實際門檻每年會變動，可能差 1 到 2 級分，標「安全」的也不保證一定會過。</li><li>報名前請以甄選委員會公告的校系分則為準，並和導師、輔導老師討論。</li></ul><p class="s">複製的清單最後也會附上這段提醒。</p></div><div class="df"><button class="b" data-close>取消</button><button class="b pri" data-copyok>我了解，複製清單</button></div></dialog>
 <div id="toast" role="status" hidden></div>
 <script>
 {
@@ -246,8 +248,9 @@ function majors(){st.m=st.m.filter(m=>M[m]&&M[m][1].some(g=>st.a.some(a=>GI(a)==
 const FS=['q','pub','pct','sort','lim','oth'],fill=()=>FS.forEach(i=>$(i).value=st.f[i]||$(i).options?.[0].value||'');
 const again=()=>{N=20;list();keep()};
 const openD=d=>{d.showModal();try{history.scrollRestoration='manual';history.pushState({d:1},'');d.dataset.h=1}catch(e){}};
-A('dialog').forEach(d=>d.addEventListener('close',()=>{if(d.dataset.h){delete d.dataset.h;history.back()}}));
-addEventListener('popstate',()=>{const d=document.querySelector('dialog[open]');if(d){delete d.dataset.h;d.close()}});
+let skip=0; // 自己關掉視窗時退回的那一步，不要再多關一個
+A('dialog').forEach(d=>d.addEventListener('close',()=>{if(d.dataset.h){delete d.dataset.h;skip++;history.back()}}));
+addEventListener('popstate',()=>{if(skip){skip--;return}const L=[...document.querySelectorAll('dialog[open]')],d=L.at(-1);if(d){delete d.dataset.h;d.close()}});
 function toast(t,label,fn){clearTimeout(tt);undo=fn;const T=$('toast');(document.querySelector('dialog[open]')||document.body).append(T);T.innerHTML=`<span>${esc(t)}</span>${label?`<button data-undo>${label}</button>`:''}`;T.hidden=false;tt=setTimeout(()=>T.hidden=true,6000)}
 const mark=()=>A('#list [data-p]').forEach(b=>{const on=st.p.includes(b.dataset.p);b.classList.toggle('pri',on);b.textContent=on?'已加入':'加入志願';b.setAttribute('aria-pressed',on)});
 const setP=p=>{st.p=p;mark();picks();keep()};
@@ -280,7 +283,8 @@ document.addEventListener('click',e=>{if(e.target.tagName==='DIALOG')return e.ta
   else if(b.id==='fclr'){st.f={q:st.f.q};fill();again()}
   else if('clear'in d){st.f={q:st.f.q};st.a=[];st.m=[];st.c=[];fill();groups();again()}
   else if(b.id==='more'){N+=20;list()}
-  else if('copy'in d){const T=st.p.map((i,n)=>{const e=by[i];return`${n+1}. ${SC(e).f} ${e.n}（${i}）${e.j.t==='wait'?'':TN[e.j.t]+'，'}${days(e)}`}).join('\n');navigator.clipboard.writeText(T).then(()=>toast('已複製六志願清單'),()=>toast('這個瀏覽器不能複製，請改用截圖'))}});
+  else if('copy'in d)openD($('dc'))
+  else if('copyok'in d){b.closest('dialog').close();const T='116學年度個人申請　我的六個志願（預測結果，僅供參考）\n\n'+st.p.map((i,n)=>{const e=by[i];return`${n+1}. ${SC(e).f} ${e.n}（${i}）${e.j.t==='wait'?'':TN[e.j.t]+'，'}${days(e)}`}).join('\n')+'\n\n以上是依往年資料推算的第一階段預測，僅供參考，不代表一定會過或會錄取。報名前請以甄選委員會校系分則為準。';navigator.clipboard.writeText(T).then(()=>toast('已複製六志願清單'),()=>toast('這個瀏覽器不能複製，請改用截圖'))}});
 $('ctg').insertAdjacentHTML('beforeend',I.dn);A('.dh .x').forEach(x=>x.innerHTML=I.x);
 // 深淺色：預設跟著裝置；按鈕選的和裝置相同時，就恢復自動
 const RT=document.documentElement,MQ=matchMedia('(prefers-color-scheme:dark)'),auto=()=>RT.dataset.theme||(MQ.matches?'dark':'light'),dark=()=>(RT.dataset.my||auto())==='dark';
