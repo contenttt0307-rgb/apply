@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="zh-Hant"><head><meta charset="utf-8">
-<title>116 個申選填模擬</title>
+<title>116學年度個人申請</title>
 <meta name="claude:search" content="116 學年度大學個人申請的選填模擬工具。學生選好學測級分，就看到有機會的校系，以及每個系最緊的一關差幾級分，可依學群和縣市篩選，校系依安全到衝刺分組列出，再挑出六個志願，檢查同校限填、面試撞期和後續日期。第一次打開有使用說明，可切換深色或淺色。又稱落點分析、志願選填網頁。米白紙張底、深灰字的簡潔介面。">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap">
@@ -117,7 +117,7 @@ footer{border-top:1px solid var(--line);padding-block:20px 100px}footer summary{
 <p>大考中心：111–115 年各科與科目組合的級分累計人數、五標。</p>
 <p>縣市：依校系分則寫明的校區，沒有寫的用校本部所在縣市。少數系會在不同校區上課，請再看簡章確認。</p>
 <p>科系介紹：ColleGo!（學群學類）、104 升學就業地圖（出路）、IOH 開放個人經驗平台（學長姐心得）。</p>
-</details></footer>
+</details><p class="note" style="margin:16px 0 0">系統製作：汪陽老師</p></footer>
 <button id="fab" data-open="dp"></button>
 <dialog id="dg" aria-labelledby="dgh"><div class="dh"><h2 id="dgh">想讀哪個方向？</h2><button class="x" data-close aria-label="關閉"></button></div><div class="db"><p class="s">可以選好幾個，分類依照 <a href="https://collego.edu.tw/Highschool/MajorList">ColleGo!</a></p><div class="ch" id="gs"></div><div id="ms"></div><details id="like"><summary>還不知道？從喜歡做的事開始選</summary><div class="ch" id="acts"></div></details></div><div class="df"><button class="b" id="gclr">清除</button><button class="b pri" data-close id="gok"></button></div></dialog>
 <dialog id="df" aria-labelledby="dfh"><div class="dh"><h2 id="dfh">篩選和排序</h2><button class="x" data-close aria-label="關閉"></button></div><div class="db fd">
@@ -127,10 +127,10 @@ footer{border-top:1px solid var(--line);padding-block:20px 100px}footer summary{
 <label>其他校系<select id="oth"><option value="">不顯示</option><option value="low">機會低</option><option value="fail">檢定沒過</option><option value="na">無法預估（術科、新設系等）</option><option value="only">只看檢定，沒有倍率篩選</option></select></label>
 <label>限特殊身分的組<select id="lim"><option value="">不顯示</option><option value="all">一起顯示</option></select></label></div><div class="df"><button class="b" id="fclr">清除</button><button class="b pri" data-close id="fok"></button></div></dialog>
 <dialog id="dp" aria-labelledby="dph"><div class="dh"><h2 id="dph">我的志願</h2><button class="x" data-close aria-label="關閉"></button></div><div class="db pkb"></div></dialog>
-<dialog id="dw" aria-labelledby="dwh"><div class="db"><div class="wl"><h2 id="dwh" tabindex="-1" style="outline:0">116 個申選填模擬</h2><p class="ld">輸入學測級分，看個人申請第一階段哪些校系有機會過。</p>
+<dialog id="dw" aria-labelledby="dwh"><div class="db"><div class="wl"><h2 id="dwh" tabindex="-1" style="outline:0">116學年度個人申請</h2><p class="ld">輸入學測級分，看個人申請第一階段哪些校系有機會過。</p>
 <div class="wg"><section><h3>怎麼用</h3><ol><li><b>輸入級分</b>六科都選好你的學測級分，沒考的科目選「沒考」。</li><li><b>選有興趣的學群和縣市</b>可以選好幾個，還沒決定就先看全部。</li><li><b>挑六個志願</b>按「加入志願」，會幫你檢查同校限填和面試撞期。</li></ol></section>
 <section><h3>分級怎麼看</h3><div class="rg" id="rg"></div><p class="s" style="margin-top:10px">「幾成」是過去同樣情況的人，通過第一階段的比例。</p></section></div>
-<section class="wn"><h3>開始前請先知道</h3><ul><li>只估第一階段，過了第一階段不代表會錄取。</li><li>結果僅供參考，報名以甄選委員會的簡章和校系分則為準。</li><li>目前用 115 年的成績分布估算，2 月 25 日 116 年成績公布後才會更新。</li><li>你填的級分只存在這台裝置，不會上傳。</li></ul></section></div></div><div class="df"><button class="b pri" data-close id="wgo">開始使用</button></div></dialog>
+<section class="wn"><h3>開始前請先知道</h3><ul><li>只估第一階段，過了第一階段不代表會錄取。</li><li>結果僅供參考，報名以甄選委員會的簡章和校系分則為準。</li><li>目前用 115 年的成績分布估算，2 月 25 日 116 年成績公布後才會更新。</li><li>你填的級分只存在這台裝置，不會上傳。</li></ul><p class="s" style="margin-top:20px">系統製作：汪陽老師</p></section></div></div><div class="df"><button class="b pri" data-close id="wgo">開始使用</button></div></dialog>
 <div id="toast" role="status" hidden></div>
 <script>
 {
